@@ -26,17 +26,17 @@
 |------|----------|-------------|-----------|---------|
 | A组 | 屈原的水密码 | 主题展板+观众互动区+项目总结 | 豆包、WorkBuddy、浏览器 | — |
 | B组 | 如果屈原有朋友圈 | WorkBuddy网页+制作总结 | WorkBuddy | [在线访问](https://08a567b98d864ba2a2c21cbcb08a921f.app.codebuddy.work/) |
-| C组 | 如果屈原有朋友圈 | HTML网页+策展方案 | AI辅助演示工具 | 待部署 |
-| D组 | 如果屈原有朋友圈 | HTML网页+策展方案 | AI辅助演示工具 | 待部署 |
-| E组 | 屈原的行囊是船 | 交互式网页展览+导览稿 | WorkBuddy | 待确认 |
-| F组 | 屈原的朋友圈 | HTML网页+答辩稿 | WorkBuddy、豆包 | 待部署 |
+| C组 | 如果屈原有朋友圈 | HTML网页+策展方案 | AI辅助演示工具 | [在线访问](https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20C%20(Li%20Yuxuan)%20If%20Qu%20Yuan%20Had%20WeChat%20Moments1.html) |
+| D组 | 如果屈原有朋友圈 | HTML网页+策展方案 | AI辅助演示工具 | — |
+| E组 | 屈原的行囊是船 | 交互式网页展览+导览稿 | WorkBuddy | [在线访问](https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20E%20(Wang%20Jiabo)%20Dragon%20Boat%20%26%20Qu%20Yuan%20Culture%20Experience%20Exhibition6.html) |
+| F组 | 屈原的朋友圈 | HTML网页+答辩稿 | WorkBuddy、豆包 | [在线访问](https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20F%20(Wang%20Zitong)%20Qu%20Yuan%E2%80%99s%20WeChat%20Moments.html) |
 | G组 | 端午里的中国 | 完整方案+演示文稿 | AI辅助演示工具 | — |
 | H组 | 玉魂千载——屈原的玉与路 | 策展方案+答辩+反思报告 | — | — |
-| I组 | 屈原朋友圈 | HTML网页+展板+答辩稿 | WorkBuddy、豆包 | 待部署 |
+| I组 | 屈原朋友圈 | HTML网页+展板+答辩稿 | WorkBuddy、豆包 | [在线访问](https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20I%20(Zheng%20Ruyu)%20Qu%20Yuan%E2%80%99s%20WeChat%20Moments.html) |
 | J组 | 屈原表情包展 | 策展大纲 | — | — |
 | K组 | 屈原精神的当代价值 | WorkBuddy小程序+方案说明书 | WorkBuddy | 小程序链接（无法保存） |
 | L组 | 香草怀楚粽续离骚 | Coze网页+策展方案+答辩+演示文稿 | Coze | [在线访问](https://6jnjxcd9g7.coze.site/) |
-| M组 | 屈原的诗歌精神 | HTML网页 | — | 待部署 |
+| M组 | 屈原的诗歌精神 | HTML网页 | — | [在线访问](https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20M%20(Ge%20Yi)%20Eternal%20Soul%20of%20Poesy.html) |
 | N组 | 屈子风骨·端午溯源 | PPT+学习报告+活动报告 | 豆包、WorkBuddy | — |
 
 
@@ -52,22 +52,22 @@
 | 组别 | 作品名称 | 平台 | 在线链接 |
 |------|---------|------|---------|
 | B组 | 如果屈原有朋友圈 | WorkBuddy | https://08a567b98d864ba2a2c21cbcb08a921f.app.codebuddy.work/ |
+| C组 | 如果屈原有朋友圈 | GitHub Pages | https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20C%20(Li%20Yuxuan)%20If%20Qu%20Yuan%20Had%20WeChat%20Moments1.html |
+| E组 | 龙舟·屈原文化体验展 | GitHub Pages | https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20E%20(Wang%20Jiabo)%20Dragon%20Boat%20%26%20Qu%20Yuan%20Culture%20Experience%20Exhibition6.html |
+| F组 | 屈原的朋友圈 | GitHub Pages | https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20F%20(Wang%20Zitong)%20Qu%20Yuan%E2%80%99s%20WeChat%20Moments.html |
+| I组 | 屈原朋友圈 | GitHub Pages | https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20I%20(Zheng%20Ruyu)%20Qu%20Yuan%E2%80%99s%20WeChat%20Moments.html |
 | L组 | 香草怀楚粽续离骚 | Coze | https://6jnjxcd9g7.coze.site/ |
+| M组 | 屈原的诗歌精神 | GitHub Pages | https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20M%20(Ge%20Yi)%20Eternal%20Soul%20of%20Poesy.html |
 
 
-## 待部署到GitHub Pages的作品
+> **注：**  C组作品包含两个HTML页面（Moments1、Moments2），上表为第一页链接。
 
 
-以下小组的HTML网页作品将部署到GitHub Pages：
-- C组：如果屈原有朋友圈
-- D组：如果屈原有朋友圈
-- E组：屈原的行囊是船
-- F组：屈原的朋友圈
-- I组：屈原朋友圈
-- M组：屈原的诗歌精神
+## 未设在线链接的小组
 
 
-> 部署完成后将在此处更新链接。
+- **D组**：HTML网页作品未上传至GitHub仓库
+- 其余小组（A、G、H、J、K、N）产出为方案文档、PPT等，未部署在线版本
 
 
 ## 仓库目录结构
@@ -182,16 +182,7 @@ qu-yuan-exhibition-works/
 
 └── 活动报告.md
 
-plaintext
-1
-2
-3
-4
-5
-6
-7
-8
-9
+
 
 
 ## 学术引用
@@ -209,10 +200,7 @@ plaintext
 
 学生策展作品集（包头市第四中学"屈原与端午节"项目）[DB/OL]. (2026-06-30)[2026-06-30]. https://github.com/你的用户名/qu-yuan-exhibition-works.
 
-plaintext
-1
-2
-3
+
 
 
 如需引用单个作品，可使用以下格式：
@@ -221,33 +209,19 @@ plaintext
 
 B组. 如果屈原有朋友圈（WorkBuddy网页）[DB/OL]. (2026-06-30)[2026-06-30]. https://08a567b98d864ba2a2c21cbcb08a921f.app.codebuddy.work/.
 
+C组. 如果屈原有朋友圈（HTML网页）[DB/OL]. (2026-06-30)[2026-06-30]. https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20C%20(Li%20Yuxuan)%20If%20Qu%20Yuan%20Had%20WeChat%20Moments1.html.
+
+E组. 龙舟·屈原文化体验展（HTML网页）[DB/OL]. (2026-06-30)[2026-06-30]. https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20E%20(Wang%20Jiabo)%20Dragon%20Boat%20%26%20Qu%20Yuan%20Culture%20Experience%20Exhibition6.html.
+
+F组. 屈原的朋友圈（HTML网页）[DB/OL]. (2026-06-30)[2026-06-30]. https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20F%20(Wang%20Zitong)%20Qu%20Yuan%E2%80%99s%20WeChat%20Moments.html.
+
+I组. 屈原朋友圈（HTML网页）[DB/OL]. (2026-06-30)[2026-06-30]. https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20I%20(Zheng%20Ruyu)%20Qu%20Yuan%E2%80%99s%20WeChat%20Moments.html.
+
 L组. 香草怀楚粽续离骚（Coze网页）[DB/OL]. (2026-06-30)[2026-06-30]. https://6jnjxcd9g7.coze.site/.
 
-plaintext
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
+M组. 屈原的诗歌精神（HTML网页）[DB/OL]. (2026-06-30)[2026-06-30]. https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20M%20(Ge%20Yi)%20Eternal%20Soul%20of%20Poesy.html.
+
+
 
 
 ## 隐私声明
@@ -282,41 +256,3 @@ plaintext
 
 
 
-.gitignore（建议）
-
-plaintext
-1
-2
-3
-4
-5
-6
-.DS_Store
-Thumbs.db
-*.swp
-*.swo
-*~
-
-
-
-LICENSE 选择
-
-推荐使用 CC BY-NC-SA 4.0（知识共享-署名-非商业性使用-相同方式共享）。
-
-GitHub 创建仓库时可在 "Choose a license" 中选择 No license，然后在 README 中手动声明 CC BY-NC-SA 4.0 协议。
-
-创建步骤
-
-登录 GitHub → 点右上角 "+" → "New repository"
-填写：
-Repository name: qu-yuan-exhibition-works
-Description: 包头市第四中学"屈原与端午节"策展项目 · 学生作品集
-选择 Public
-勾选 Add a README file
-License 选择 No license（README中已包含CC BY-NC-SA 4.0声明）
-点 "Create repository"
-用上面的 README.md 内容替换自动生成的 README
-按目录结构上传各组作品文件
-后续部署HTML网页到GitHub Pages后，更新README中的"待部署"链接
-
-提示： 你也可以先创建仓库、放好 README，后续慢慢上传作品文件。论文中先引用仓库地址即可。
