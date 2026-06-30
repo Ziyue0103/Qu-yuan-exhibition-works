@@ -1,13 +1,7 @@
-
 # 屈原与端午节 · 学生策展作品集
-
-
 本仓库收录**包头市第四中学高一年级"屈原与端午节"策展项目**中14个策展小组的全部学生作品，为教学论文《AI多角色协作驱动的语文策展式学习》提供实践证据支持。
 
-
 ## 项目简介
-
-
 - **学校：**  包头市第四中学
 - **年级/班级：**  高一年级（11班、13班）
 - **总人数：**  67人（11班42人 + 13班25人）
@@ -15,13 +9,7 @@
 - **驱动问题：**  "如果为屈原策划一场主题展览，你会如何选择展品、组织叙事、向观众讲述屈原的故事？"
 - **实施时间：**  2026年
 
-
 ## 作品目录
-
-
-本仓库按小组编号（A-N）组织，共14个策展小组。各组根据选题特点和创作需求自主决定产出形式。
-
-
 | 组别 | 选题方向 | 核心产出形式 | 主要AI工具 | 在线链接 |
 |------|----------|-------------|-----------|---------|
 | A组 | 屈原的水密码 | 主题展板+观众互动区+项目总结 | 豆包、WorkBuddy、浏览器 | — |
@@ -39,220 +27,142 @@
 | M组 | 屈原的诗歌精神 | HTML网页 | — | [在线访问](https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20M%20(Ge%20Yi)%20Eternal%20Soul%20of%20Poesy.html) |
 | N组 | 屈子风骨·端午溯源 | PPT+学习报告+活动报告 | 豆包、WorkBuddy | — |
 
-
-> **说明：**  各组使用字母代号（A-N）以保护学生隐私。小组代号与原始组名的对照关系仅由指导教师掌握，不对外公开。
-
+> **说明：**  各组使用字母代号（A-N）以保护学生隐私。
 
 ## 已上线的在线作品
-
-
-以下作品可直接在线访问：
-
-
 | 组别 | 作品名称 | 平台 | 在线链接 |
 |------|---------|------|---------|
 | B组 | 如果屈原有朋友圈 | WorkBuddy | https://08a567b98d864ba2a2c21cbcb08a921f.app.codebuddy.work/ |
-| C组 | 如果屈原有朋友圈 | GitHub Pages | https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20C%20(Li%20Yuxuan)%20If%20Qu%20Yuan%20Had%20WeChat%20Moments1.html |
-| E组 | 龙舟·屈原文化体验展 | GitHub Pages | https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20E%20(Wang%20Jiabo)%20Dragon%20Boat%20%26%20Qu%20Yuan%20Culture%20Experience%20Exhibition6.html |
-| F组 | 屈原的朋友圈 | GitHub Pages | https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20F%20(Wang%20Zitong)%20Qu%20Yuan%E2%80%99s%20WeChat%20Moments.html |
-| I组 | 屈原朋友圈 | GitHub Pages | https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20I%20(Zheng%20Ruyu)%20Qu%20Yuan%E2%80%99s%20WeChat%20Moments.html |
+| C组 | 如果屈原有朋友圈 | GitHub Pages | [Moments1](https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20C%20(Li%20Yuxuan)%20If%20Qu%20Yuan%20Had%20WeChat%20Moments1.html) / [Moments2](https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20C%20(Li%20Yuxuan)%20If%20Qu%20Yuan%20Had%20WeChat%20Moments2.html) |
+| E组 | 龙舟·屈原文化体验展 | GitHub Pages | [在线访问](https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20E%20(Wang%20Jiabo)%20Dragon%20Boat%20%26%20Qu%20Yuan%20Culture%20Experience%20Exhibition6.html) |
+| F组 | 屈原的朋友圈 | GitHub Pages | [在线访问](https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20F%20(Wang%20Zitong)%20Qu%20Yuan%E2%80%99s%20WeChat%20Moments.html) |
+| I组 | 屈原朋友圈 | GitHub Pages | [在线访问](https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20I%20(Zheng%20Ruyu)%20Qu%20Yuan%E2%80%99s%20WeChat%20Moments.html) |
 | L组 | 香草怀楚粽续离骚 | Coze | https://6jnjxcd9g7.coze.site/ |
-| M组 | 屈原的诗歌精神 | GitHub Pages | https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20M%20(Ge%20Yi)%20Eternal%20Soul%20of%20Poesy.html |
+| M组 | 屈原的诗歌精神 | GitHub Pages | [在线访问](https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20M%20(Ge%20Yi)%20Eternal%20Soul%20of%20Poesy.html) |
 
-
-> **注：**  C组作品包含两个HTML页面（Moments1、Moments2），上表为第一页链接。
-
+> **注：**  C组作品包含两个HTML页面（Moments1、Moments2）。
 
 ## 未设在线链接的小组
-
-
 - **D组**：HTML网页作品未上传至GitHub仓库
-- 其余小组（A、G、H、J、K、N）产出为方案文档、PPT等，未部署在线版本
+- 其余小组（A、G、H、J、K、N）产出为方案文档、PPT、PDF等，未部署在线版本
 
+## 各组作品文件
+以下为本仓库收录的各组完整作品文件，点击文件名即可下载。PDF文件可在浏览器中在线预览，PPT和Word文件点击下载。
 
-## 仓库目录结构
+**A组 · 屈原的水密码**
+| 文件 | 说明 |
+|------|------|
+| [Project-Summary.docx](Group-A/Project-Summary.docx) | 项目总结 |
+| [Exhibition-Proposal.pdf](Group-A/Exhibition-Proposal.pdf) | 展板设计方案 |
+| [Exhibition-Proposal-v2.pdf](Group-A/Exhibition-Proposal-v2.pdf) | 展板设计方案（修订版） |
+| [Project-Summary-v2.docx](Group-A/Project-Summary-v2.docx) | 项目总结（修订版） |
+| [Qu-Yuan-Water-Code-6th-Group.pdf](Group-A/Qu-Yuan-Water-Code-6th-Group.pdf) | 屈原的水密码（6组） |
 
+**B组 · 如果屈原有朋友圈**
+| 文件 | 说明 |
+|------|------|
+| [Production-Summary.pptx](Group-B/Production-Summary.pptx) | 制作总结 |
+| [Learning-Report.docx](Group-B/Learning-Report.docx) | 学习报告 |
+| [Dragon-Boat-Activity-Report.docx](Group-B/Dragon-Boat-Activity-Report.docx) | 龙舟活动报告 |
+| [If-Qu-Yuan-Had-WeChat-Moments.pptx](Group-B/If-Qu-Yuan-Had-WeChat-Moments.pptx) | 朋友圈演示 |
+| [Exhibition-Presentation.pptx](Group-B/Exhibition-Presentation.pptx) | 展览演示 |
 
+**C组 · 如果屈原有朋友圈**
+| 文件 | 说明 |
+|------|------|
+| [Exhibition-Proposal.docx](Group-C/Exhibition-Proposal.docx) | 策展方案 |
+| [Exhibition-Proposal-v2.docx](Group-C/Exhibition-Proposal-v2.docx) | 策展方案（修订版） |
+| [If-Qu-Yuan-Had-WeChat-Moments.pptx](Group-C/If-Qu-Yuan-Had-WeChat-Moments.pptx) | 朋友圈演示 |
+| [If-Qu-Yuan-Had-WeChat-Moments-New.pptx](Group-C/If-Qu-Yuan-Had-WeChat-Moments-New.pptx) | 朋友圈演示（新版） |
 
-qu-yuan-exhibition-works/
+**D组 · 如果屈原有朋友圈**
+| 文件 | 说明 |
+|------|------|
+| [Exhibition-Proposal.docx](Group-D/Exhibition-Proposal.docx) | 策展方案 |
 
-├── README.md # 本文件
+**E组 · 屈原的行囊是船**
+| 文件 | 说明 |
+|------|------|
+| [Exhibition-Proposal-Brief.md](Group-E/Exhibition-Proposal-Brief.md) | 策展方案摘要 |
 
-├── A-屈原的水密码/
+**F组 · 屈原的朋友圈**
+| 文件 | 说明 |
+|------|------|
+| [Exhibition-Proposal.docx](Group-F/Exhibition-Proposal.docx) | 策展方案 |
+| [Defense-Speech.docx](Group-F/Defense-Speech.docx) | 答辩稿 |
+| [Project-Summary.pptx](Group-F/Project-Summary.pptx) | 项目总结 |
 
-│ ├── 展板设计/
+**G组 · 端午里的中国**
+| 文件 | 说明 |
+|------|------|
+| [Complete-Proposal.docx](Group-G/Complete-Proposal.docx) | 完整策展方案 |
+| [Presentation.pptx](Group-G/Presentation.pptx) | 演示文稿 |
 
-│ ├── 观众互动区/
+**H组 · 玉魂千载——屈原的玉与路**
+| 文件 | 说明 |
+|------|------|
+| [Exhibition-Proposal.docx](Group-H/Exhibition-Proposal.docx) | 策展方案 |
+| [Defense-Presentation.pptx](Group-H/Defense-Presentation.pptx) | 答辩演示 |
+| [Exhibition-Report.docx](Group-H/Exhibition-Report.docx) | 策展报告 |
+| [Reflection.docx](Group-H/Reflection.docx) | 反思报告 |
 
-│ └── 项目总结.md
+**I组 · 屈原朋友圈**
+| 文件 | 说明 |
+|------|------|
+| [Defense-Speech.docx](Group-I/Defense-Speech.docx) | 答辩稿 |
+| [Exhibition-Board.pptx](Group-I/Exhibition-Board.pptx) | 展板设计 |
 
-├── B-如果屈原有朋友圈/
+**J组 · 屈原表情包展**
+| 文件 | 说明 |
+|------|------|
+| [Exhibition-Outline.docx](Group-J/Exhibition-Outline.docx) | 策展大纲 |
 
-│ ├── 制作总结.md
+**K组 · 屈原精神的当代价值**
+| 文件 | 说明 |
+|------|------|
+| [Project-Description.pdf](Group-K/Project-Description.pdf) | 项目说明 |
 
-│ └── README.md # 含在线链接
+**L组 · 香草怀楚粽续离骚**
+| 文件 | 说明 |
+|------|------|
+| [Exhibition-Proposal.docx](Group-L/Exhibition-Proposal.docx) | 策展方案 |
+| [Defense-Speech.docx](Group-L/Defense-Speech.docx) | 答辩稿 |
 
-├── C-如果屈原有朋友圈/
+**M组 · 屈原的诗歌精神**
+M组仅有HTML网页作品，已部署至GitHub Pages在线访问，无PPT/Word/PDF文件。
 
-│ ├── web/ # HTML网页源码
-
-│ ├── 策展方案.md
-
-│ └── README.md
-
-├── D-如果屈原有朋友圈/
-
-│ ├── web/ # HTML网页源码
-
-│ ├── 策展方案.md
-
-│ └── README.md
-
-├── E-屈原的行囊是船/
-
-│ ├── web/ # 交互式网页源码
-
-│ ├── 导览稿.md
-
-│ └── README.md
-
-├── F-屈原的朋友圈/
-
-│ ├── web/ # HTML网页源码
-
-│ ├── 答辩稿.md
-
-│ └── README.md
-
-├── G-端午里的中国/
-
-│ ├── 完整方案.md
-
-│ └── 演示文稿.pptx
-
-├── H-玉魂千载/
-
-│ ├── 策展方案.md
-
-│ ├── 答辩稿.md
-
-│ └── 反思报告.md
-
-├── I-屈原朋友圈/
-
-│ ├── web/ # HTML网页源码
-
-│ ├── 展板设计/
-
-│ ├── 答辩稿.md
-
-│ └── README.md
-
-├── J-屈原表情包展/
-
-│ └── 策展大纲.md
-
-├── K-屈原精神的当代价值/
-
-│ ├── 方案说明书.md
-
-│ └── README.md # 含小程序链接说明
-
-├── L-香草怀楚粽续离骚/
-
-│ ├── 策展方案.md
-
-│ ├── 答辩稿.md
-
-│ ├── 演示文稿.pptx
-
-│ └── README.md # 含在线链接
-
-├── M-屈原的诗歌精神/
-
-│ ├── web/ # HTML网页源码
-
-│ └── README.md
-
-└── N-屈子风骨·端午溯源/
-
-├── 演示文稿.pptx
-
-├── 学习报告.md
-
-└── 活动报告.md
-
-
-
+**N组 · 屈子风骨·端午溯源**
+| 文件 | 说明 |
+|------|------|
+| [Exhibition-Presentation.pptx](Group-N/Exhibition-Presentation.pptx) | 展览演示 |
+| [Learning-Report.docx](Group-N/Learning-Report.docx) | 学习报告 |
+| [Dragon-Boat-Activity-Report.docx](Group-N/Dragon-Boat-Activity-Report.docx) | 龙舟活动报告 |
 
 ## 学术引用
-
-
 本仓库作为以下论文的实践证据补充材料：
-
-
 > AI多角色协作驱动的语文策展式学习——以"屈原与端午节"教学项目为例
 
+**GB/T 7714-2015 引用格式：**
 
-**GB/T 7714-2015 引用格式：** 
-
-
-
-学生策展作品集（包头市第四中学"屈原与端午节"项目）[DB/OL]. (2026-06-30)[2026-06-30]. https://github.com/你的用户名/qu-yuan-exhibition-works.
-
-
-
-
-如需引用单个作品，可使用以下格式：
-
-
-
-B组. 如果屈原有朋友圈（WorkBuddy网页）[DB/OL]. (2026-06-30)[2026-06-30]. https://08a567b98d864ba2a2c21cbcb08a921f.app.codebuddy.work/.
-
-C组. 如果屈原有朋友圈（HTML网页）[DB/OL]. (2026-06-30)[2026-06-30]. https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20C%20(Li%20Yuxuan)%20If%20Qu%20Yuan%20Had%20WeChat%20Moments1.html.
-
-E组. 龙舟·屈原文化体验展（HTML网页）[DB/OL]. (2026-06-30)[2026-06-30]. https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20E%20(Wang%20Jiabo)%20Dragon%20Boat%20%26%20Qu%20Yuan%20Culture%20Experience%20Exhibition6.html.
-
-F组. 屈原的朋友圈（HTML网页）[DB/OL]. (2026-06-30)[2026-06-30]. https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20F%20(Wang%20Zitong)%20Qu%20Yuan%E2%80%99s%20WeChat%20Moments.html.
-
-I组. 屈原朋友圈（HTML网页）[DB/OL]. (2026-06-30)[2026-06-30]. https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20I%20(Zheng%20Ruyu)%20Qu%20Yuan%E2%80%99s%20WeChat%20Moments.html.
-
-L组. 香草怀楚粽续离骚（Coze网页）[DB/OL]. (2026-06-30)[2026-06-30]. https://6jnjxcd9g7.coze.site/.
-
-M组. 屈原的诗歌精神（HTML网页）[DB/OL]. (2026-06-30)[2026-06-30]. https://ziyue0103.github.io/Qu-yuan-exhibition-works/Group%20M%20(Ge%20Yi)%20Eternal%20Soul%20of%20Poesy.html.
-
-
+张巍.学生策展作品集(包头市第四中学"屈原与端午节“项目)[DB/OL].(2026-06-30)[2026-06-30]. https://github.com/Ziyue0103/Qu-yuan-exhibition-works.
 
 
 ## 隐私声明
-
-
 - 本仓库中学生姓名均以字母代号（A-N组）替代，不公开任何学生的真实姓名
 - 作品内容为学生课程作业的公开展示，已获得学生及监护人的知情同意
 - 如需转载或引用，请注明出处并尊重学生隐私
 
-
 ## 许可协议
-
-
 本仓库中的学生作品采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh) 许可协议发布。
-
 
 您可以：
 - **共享** — 在任何媒介以任何形式复制、发行本作品
 - **演绎** — 修改、转换或以本作品为基础进行创作
-
 
 惟须遵守下列条件：
 - **署名** — 您必须给出适当的署名，提供指向本许可协议的链接
 - **非商业性使用** — 您不得将本作品用于商业目的
 - **相同方式共享** — 如果您再混合、转换或者基于本作品进行创作，您必须基于与原先许可协议相同的许可协议分发您贡献的作品
 
-
 ## 联系
-
-
 如有任何问题，请联系项目指导教师。
-
-
-
