@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如果屈原有朋友圈 —— 屈原与渔父的跨时空对话 | 包四中高一11班</title>
+<style>
+  /* ===== 全局重置 ===== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", serif;
+    background: #1a1a2e;
+    color: #333;
+    overflow-x: hidden;
+  }
+
+  /* ===== 封面页 ===== */
+  .cover-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-page::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+      radial-gradient(circle at 20% 30%, rgba(26,86,59,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(192,0,0,0.08) 0%, transparent 35%);
+    animation: floatBg 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes floatBg {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(-5%, 3%) rotate(2deg); }
+  }
+
+  .cover-content {
+    text-align: center;
+    z-index: 10;
+    padding: 40px;
+  }
+
+  .cover-title {
+    font-size: clamp(36px, 7vw, 72px);
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 8px;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 30px rgba(26,86,59,0.4);
+    line-height: 1.4;
+  }
+
+  .cover-subtitle {
+    font-size: clamp(18px, 3vw, 30px);
+    color: #C00000;
+    letter-spacing: 6px;
+    font-weight: 700;
+    margin-bottom: 60px;
+  }
+
+  .cover-class {
+    font-size: clamp(22px, 3.5vw, 36px);
+    color: #C00000;
+    font-weight: bold;
+    letter-spacing: 4px;
+    border-top: 3px solid rgba(192,0,0,0.3);
+    border-bottom: 3px solid rgba(192,0,0,0.3);
+    display: inline-block;
+    padding: 12px 48px;
+    margin-bottom: 24px;
+  }
+
+  .cover-date {
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 8px;
+  }
+
+  .cover-divider {
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #C00000, transparent);
+    margin: 30px auto;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.4);
+    font-size: 14px;
+    letter-spacing: 4px;
+    animation: bounce 2s infinite;
+    z-index: 10;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(12px); }
+  }
+
+  /* ===== 展板通用样式 ===== */
+  .exhibition-section {
+    padding: 80px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    display: inline-block;
+    background: linear-gradient(90deg, #1A563B, #2d8a57);
+    color: #fff;
+    font-size: 14px;
+    padding: 6px 20px;
+    border-radius: 20px;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: 4px;
+  }
+
+  .section-desc {
+    color: #666;
+    font-size: 15px;
+    max-width: 600px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  /* ================================
+     展板 A+B：屈原主页 & 渔父初评
+     ================================ */
+  .board-ab-wrapper {
+    background: #faf8f0;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    position: relative;
+  }
+
+  /* 云纹背景 */
+  .cloud-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .cloud-pattern {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, #1A563B 0%, transparent 70%);
+  }
+
+  .board-ab-content {
+    position: relative;
+    z-index: 1;
+    padding: 60px 50px;
+  }
+
+  /* ---- 屈原发帖（绿色气泡）---- */
+  .quyuan-post {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+
+  .avatar-quyuan {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #1A563B, #2d7a4e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(26,86,59,0.3);
+    border: 3px solid rgba(255,255,255,0.9);
+  }
+
+  .avatar-quyuan svg {
+    width: 38px;
+    height: 38px;
+    fill: #fff;
+  }
+
+  .post-body {
+    flex: 1;
+  }
+
+  .post-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .post-name {
+    font-weight: 800;
+    font-size: 17px;
+    color: #1A563B;
+  }
+
+  .post-time {
+    font-size: 13px;
+    color: #999;
+  }
+
+  /* 绿色气泡 */
+  .bubble-green {
+    background: linear-gradient(135deg, #3a9d6a, #2d8a57);
+    color: #fff;
+    padding: 24px 28px;
+    border-radius: 20px 20px 20px 4px;
+    font-size: 19px;
+    line-height: 1.8;
+    position: relative;
+    box-shadow: 0 6px 25px rgba(45,138,87,0.25);
+    max-width: 520px;
+    display: inline-block;
+  }
+
+  .bubble-green::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: inherit;
+    background:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .lisao-badge {
+    display: block;
+    margin-top: 16px;
+    padding: 14px 20px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: "KaiTi", "STKaiti", serif;
+    letter-spacing: 2px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* 渔父备注 */
+  .fisherman-note {
+    text-align: center;
+    margin: 28px 0 32px;
+    font-size: 14px;
+    color: #888;
+    letter-spacing: 1px;
+    padding: 10px 0;
+    border-top: 1px dashed #ddd;
+    border-bottom: 1px dashed #ddd;
+  }
+
+  /* 渔父评论区域标题 */
+  .comment-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 0 82px;
+  }
+
+  .comment-section-title span:first-child {
+    font-size: 13px;
+    color: #aaa;
+    letter-spacing: 2px;
+  }
+
+  .comment-section-title .title-highlight {
+    font-size: 18px;
+    font-weight: 800;
+    color: #4a7c9b;
+    letter-spacing: 3px;
+  }
+
+  /* ---- 渔父评论（蓝色气泡）---- */
+  .yu-fu-comment {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-left: 40px;
+  }
+
+  .avatar-yufu {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #5a8fa8, #4a7c9b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(74,124,155,0.3);
+    border: 3px solid rgba(255,255,255,0.9);
+  }
+
+  .avatar-yufu svg {
+    width: 34px;
+    height: 34px;
+    fill: #fff;
+  }
+
+  /* 蓝色气泡 */
+  .bubble-blue {
+    background: linear-gradient(135deg, #5a9ecf, #4a8ab5);
+    color: #fff;
+    padding: 20px 26px;
+    border-radius: 20px 20px 4px 20px;
+    font-size: 17px;
+    line-height: 1.8;
+    position: relative;
+    box-shadow: 0 6px 25px rgba(74,138,181,0.25);
+    max-width: 500px;
+    display: inline-block;
+  }
+
+  .original-text-tag {
+    display: block;
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 1px;
+    font-style: italic;
+  }
+
+  .original-text-full {
+    margin-top: 16px;
+    padding: 16px 22px;
+    background: rgba(245,245,245,0.95);
+    border-radius: 12px;
+    font-size: 16px;
+    color: #444;
+    font-family: "KaiTi", "STKaiti", serif;
+    letter-spacing: 2px;
+    text-align: center;
+    border-left: 4px solid #4a8ab5;
+  }
+
+  /* ================================
+     展板 C：评论区激辩
+     ================================ */
+  .board-c-wrapper {
+    background: linear-gradient(180deg, #c94a3a 0%, #b83d2d 50%, #a33223 100%);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(184,61,45,0.35);
+    position: relative;
+  }
+
+  /* 红色背景上的装饰 */
+  .red-deco-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 140px;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.05) 60px,
+        rgba(255,255,255,0.05) 120px
+      );
+    pointer-events: none;
+  }
+
+  .board-c-header {
+    text-align: center;
+    padding: 40px 20px 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .board-c-avatar-large {
+    width: 110px;
+    height: 110px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #f5ecd7, #ede3cc);
+    border: 4px solid #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    margin-bottom: 16px;
+  }
+
+  .board-c-avatar-large svg {
+    width: 75px;
+    height: 75px;
+  }
+
+  .debate-container {
+    background: #f8f3e8;
+    border-radius: 24px 24px 0 0;
+    padding: 40px 36px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 辩论对话行 */
+  .debate-row {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 22px;
+    gap: 16px;
+  }
+
+  .debate-row.right {
+    flex-direction: row-reverse;
+  }
+
+  .debate-avatar-sm {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2.5px solid #fff;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+  }
+
+  .debate-avatar-sm.yufu {
+    background: linear-gradient(145deg, #5a8fa8, #4a7c9b);
+  }
+  .debate-avatar-sm.quyuan {
+    background: linear-gradient(145deg, #3a9d6a, #2d8a57);
+  }
+
+  .debate-avatar-sm svg {
+    width: 30px;
+    height: 30px;
+    fill: #fff;
+  }
+
+  .debate-bubble {
+    max-width: 420px;
+    padding: 16px 22px;
+    border-radius: 18px;
+    font-size: 15.5px;
+    line-height: 1.75;
+    position: relative;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  }
+
+  .debate-bubble.green {
+    background: linear-gradient(135deg, #3a9d6a, #2d8a57);
+    border-radius: 18px 18px 4px 18px;
+  }
+
+  .debate-bubble.blue {
+    background: linear-gradient(135deg, #5a9ecf, #4a8ab5);
+    border-radius: 18px 18px 18px 4px;
+  }
+
+  /* 辩论旁注 */
+  .debate-note {
+    font-size: 12px;
+    color: #999;
+    margin-left: 68px;
+    margin-top: -14px;
+    margin-bottom: 18px;
+    padding: 6px 12px;
+    background: #eee;
+    border-radius: 8px;
+    display: inline-block;
+    line-height: 1.6;
+  }
+
+  .debate-note.right {
+    margin-left: 0;
+    margin-right: 68px;
+  }
+
+  /* 考点链接标签 */
+  .exam-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 32px;
+    padding: 14px 24px;
+    background: rgba(192,0,0,0.06);
+    border: 2px dashed #C00000;
+    border-radius: 14px;
+  }
+
+  .exam-icon {
+    width: 28px;
+    height: 28px;
+    background: #C00000;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+  }
+
+  .exam-text {
+    font-size: 17px;
+    font-weight: 800;
+    color: #C00000;
+    letter-spacing: 3px;
+  }
+
+  /* ================================
+     展板 D：最后回复
+     ================================ */
+  .board-d-wrapper {
+    background: #0a0a0a;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.5);
+    position: relative;
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .board-d-main-text {
+    font-size: clamp(36px, 8vw, 78px);
+    font-weight: 900;
+    color: #C00000;
+    letter-spacing: 12px;
+    line-height: 1.5;
+    text-align: center;
+    padding: 0 30px;
+    text-shadow: 0 0 60px rgba(192,0,0,0.3);
+    animation: pulseRed 4s ease-in-out infinite;
+    z-index: 2;
+  }
+
+  @keyframes pulseRed {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
+  }
+
+  .board-d-sub {
+    margin-top: 40px;
+    font-size: 16px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 3px;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .board-d-divider {
+    width: 60px;
+    height: 2px;
+    background: #C00000;
+    margin: 24px auto;
+    opacity: 0.5;
+  }
+
+  /* 底部屈原剪影 */
+  .board-d-silhouette {
+    position: absolute;
+    bottom: 0;
+    right: 8%;
+    width: 280px;
+    height: 400px;
+    opacity: 0.15;
+    z-index: 1;
+  }
+
+  .board-d-silhouette svg {
+    width: 100%;
+    height: 100%;
+    fill: #fff;
+  }
+
+  /* 水面波纹效果 */
+  .water-effect {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(to top, rgba(192,0,0,0.03), transparent);
+    z-index: 1;
+  }
+
+  /* ================================
+     展板 E：后人留言
+     ================================ */
+  .board-e-wrapper {
+    background: #f0e6d2;
+    background-image: 
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23f0e6d2' surfaceScale='2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='0.3'/%3E%3C/svg%3E");
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    position: relative;
+    padding: 50px 40px;
+  }
+
+  /* 竹子装饰 */
+  .bamboo-deco {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 100%;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .bamboo-deco.right {
+    left: auto;
+    right: 0;
+    transform: scaleX(-1);
+  }
+
+  .lotus-deco {
+    position: absolute;
+    bottom: 20px;
+    right: 30px;
+    width: 160px;
+    opacity: 0.07;
+    pointer-events: none;
+  }
+
+  /* 后人留言卡片 */
+  .legacy-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255,250,240,0.7);
+    border: 1px solid rgba(139,115,85,0.2);
+    border-radius: 16px;
+    padding: 20px 28px;
+    margin-bottom: 18px;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .legacy-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+
+  .legacy-card::after {
+    content: '☁';
+    position: absolute;
+    top: -8px;
+    right: 20px;
+    font-size: 24px;
+    color: rgba(200,170,120,0.2);
+  }
+
+  .legacy-avatar {
+    width: 62px;
+    height: 76px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #efe8dc;
+    border: 1px solid rgba(139,115,85,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #8b7355;
+    font-family: "KaiTi", "STKaiti", serif;
+  }
+
+  .legacy-name-tag {
+    font-size: 12px;
+    color: #8b7355;
+    writing-mode: vertical-lr;
+    position: absolute;
+    top: 12px;
+    left: 74px;
+    letter-spacing: 3px;
+    font-weight: 600;
+  }
+
+  .legacy-quote {
+    flex: 1;
+    font-size: 19px;
+    color: #4a3728;
+    font-family: "KaiTi", "STKaiti", serif;
+    letter-spacing: 3px;
+    line-height: 1.8;
+    text-align: center;
+  }
+
+  .legacy-author {
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 13px;
+    color: #8b7355;
+    writing-mode: vertical-lr;
+    letter-spacing: 3px;
+    padding: 8px 4px;
+    border-left: 1px solid rgba(139,115,85,0.2);
+  }
+
+  .legacy-footer {
+    text-align: center;
+    margin-top: 36px;
+    font-size: 18px;
+    color: #8b7355;
+    letter-spacing: 6px;
+    font-family: "KaiTi", "STKaiti", serif;
+  }
+
+  .legacy-footer-line {
+    display: inline-block;
+    padding: 0 24px;
+    position: relative;
+  }
+
+  .legacy-footer-line::before,
+  .legacy-footer-line::after {
+    content: '—';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(139,115,85,0.3);
+  }
+  .legacy-footer-line::before { left: 0; }
+  .legacy-footer-line::after { right: 0; }
+
+  /* ================================
+     展板 F：互动区
+     ================================ */
+  .board-f-wrapper {
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    padding: 50px 40px 40px;
+    position: relative;
+  }
+
+  /* 教室模糊背景感 */
+  .classroom-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      linear-gradient(135deg, rgba(230,240,220,0.15), rgba(240,235,220,0.1));
+    pointer-events: none;
+  }
+
+  .cork-board {
+    background: #f5e6c8;
+    border-radius: 16px;
+    padding: 40px 30px;
+    position: relative;
+    box-shadow:
+      inset 0 2px 10px rgba(0,0,0,0.05),
+      0 4px 20px rgba(0,0,0,0.06);
+    min-height: 550px;
+  }
+
+  /* 木框效果 */
+  .cork-frame {
+    position: absolute;
+    inset: -12px;
+    border: 12px solid #d4a853;
+    border-radius: 22px;
+    box-shadow:
+      inset 0 0 0 2px #c49a47,
+      0 4px 20px rgba(0,0,0,0.1);
+    pointer-events: none;
+  }
+
+  .cork-board-header {
+    position: absolute;
+    bottom: -50px;
+    right: 20px;
+    background: #fff;
+    padding: 10px 32px;
+    border-radius: 10px;
+    border: 3px solid #d4a853;
+    font-size: 24px;
+    font-weight: 900;
+    color: #2d5a7b;
+    letter-spacing: 4px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  /* 便利贴 */
+  .sticky-notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .sticky-note {
+    padding: 18px 14px;
+    border-radius: 3px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #333;
+    position: relative;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.1);
+    transform: rotate(var(--rot, 0deg));
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: "Microsoft YaHei", sans-serif;
+  }
+
+  .sticky-note:hover {
+    transform: rotate(0deg) scale(1.05) !important;
+    box-shadow: 4px 6px 16px rgba(0,0,0,0.18);
+    z-index: 10;
+  }
+
+  .sticky-note.yellow { background: #fef3a7; --rot: -2deg; }
+  .sticky-note.pink   { background: #ffd6e0; --rot: 1.5deg; }
+  .sticky-note.blue   { background: #c4e3ff; --rot: -1deg; }
+  .sticky-note.green  { background: #d4edbc; --rot: 2.5deg; }
+  .sticky-note.orange{ background: #ffe4b5; --rot: -1.5deg; }
+
+  /* 图钉 */
+  .pin {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  .pin.red    { background: #e74c3c; }
+  .pin.blue   { background: #3498db; }
+  .pin.green  { background: #27ae60; }
+  .pin.yellow { background: #f39c12; }
+  .pin.purple { background: #9b59b6; }
+  .pin.orange { background: #e67e22; }
+
+  .note-sketch {
+    margin-top: 6px;
+    font-size: 24px;
+    opacity: 0.5;
+  }
+
+  /* 笔具区 */
+  .pens-area {
+    position: absolute;
+    bottom: -46px;
+    left: 10px;
+    display: flex;
+    gap: 6px;
+    z-index: 2;
+  }
+
+  .pen {
+    width: 12px;
+    height: 80px;
+    border-radius: 2px;
+    box-shadow: 1px 2px 6px rgba(0,0,0,0.15);
+  }
+  .pen-blue   { background: linear-gradient(to bottom, #3498db, #2980b9); }
+  .pen-red    { background: linear-gradient(to bottom, #e74c3c, #c0392b); }
+  .pen-orange { background: linear-gradient(to bottom, #e67e22, #d35400); }
+  .pen-yellow { background: linear-gradient(to bottom, #f1c40f, #d4ac0d); }
+  .pen-green  { background: linear-gradient(to bottom, #27ae60, #1e8449); }
+
+  /* ================================
+     走廊全景总览
+     ================================ */
+  .corridor-overview {
+    background: linear-gradient(180deg, #e8e4dd 0%, #d8d4cd 100%);
+    border-radius: 24px;
+    overflow: hidden;
+    padding: 50px 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+
+  .corridor-inner {
+    display: flex;
+    gap: 12px;
+    min-height: 480px;
+    position: relative;
+  }
+
+  .zone {
+    flex: 1;
+    border-radius: 12px;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    min-width: 130px;
+    transition: transform 0.3s;
+  }
+
+  .zone:hover {
+    transform: translateY(-6px);
+  }
+
+  .zone-A { background: linear-gradient(180deg, #2a7a4e, #1A563B); color: #fff; }
+  .zone-B { background: linear-gradient(180deg, #3a9d6a, #2d8a57); color: #fff; }
+  .zone-C { background: linear-gradient(180deg, #d44a3a, #c0392b); color: #fff; }
+  .zone-D { background: linear-gradient(180deg, #222, #111); color: #fff; }
+  .zone-E { background: linear-gradient(180deg, #f0e6d2, #e8dcc4); color: #4a3728; }
+  .zone-F { background: linear-gradient(180deg, #fff, #f5f5f5); color: #333; }
+
+  .zone-label {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 6px;
+  }
+
+  .zone-name {
+    font-size: 13px;
+    opacity: 0.8;
+    letter-spacing: 2px;
+    line-height: 1.5;
+  }
+
+  .zone-arrow {
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.4);
+    font-size: 20px;
+    z-index: 2;
+  }
+
+  .flow-arrow {
+    text-align: center;
+    margin-top: 24px;
+    color: #C00000;
+    font-size: 14px;
+    letter-spacing: 4px;
+    font-weight: 700;
+    position: relative;
+  }
+
+  .flow-arrow::after {
+    content: '';
+    display: block;
+    width: 200px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #C00000, transparent);
+    margin: 8px auto 0;
+  }
+
+  /* ===== 响应式 ===== */
+  @media (max-width: 768px) {
+    .exhibition-section { padding: 50px 16px; }
+    .board-ab-content { padding: 36px 24px; }
+    .debate-container { padding: 28px 20px; }
+    .quyuan-post, .yu-fu-comment { flex-direction: column; align-items: flex-start; }
+    .yu-fu-comment { margin-left: 20px; }
+    .debate-row { flex-direction: column; }
+    .debate-row.right { flex-direction: column; }
+    .debate-note, .debate-note.right { margin-left: 0; margin-right: 0; }
+    .board-d-main-text { letter-spacing: 6px; }
+    .corridor-inner { flex-wrap: wrap; }
+    .zone { min-width: calc(50% - 8px); }
+    .cork-board { min-height: 420px; padding: 28px 16px; }
+  }
+  /* ===== 详细布局链接按钮 ===== */
+  .expand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #1A563B, #2d8a57);
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 15px rgba(26,86,59,0.3);
+  }
+
+  .expand-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(26,86,59,0.4);
+  }
+
+  .expand-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: #fff;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== 封面 ========== -->
+<section class="cover-page">
+  <div class="cover-content">
+    <h1 class="cover-title">如果屈原有朋友圈</h1>
+    <p class="cover-subtitle">——屈原与渔父的跨时空对话</p>
+    <div class="cover-divider"></div>
+    <p style="font-size: 20px; color: rgba(255,255,255,0.7); letter-spacing: 6px; margin-bottom: 8px;">文化步道策展方案</p>
+    <div style="margin-top: 40px;">
+      <span class="cover-class">包四中高一 11 班</span>
+    </div>
+    <p class="cover-date">2026 年 6 月</p>
+  </div>
+  <div class="scroll-hint">向下滚动查看展板 ↓</div>
+</section>
+
+
+<!-- ========== 展板 A+B：屈原主页 & 渔父初评 ========== -->
+<section class="exhibition-section" id="board-ab">
+  <span class="section-label">展板 A · B</span>
+  <h2 class="section-title" style="color:#1A563B;">屈原主页 · 渔父现身评论区</h2>
+  <p class="section-desc">「被放逐了……」屈原在完成《离骚》后发出一条动态，渔父悄然出现在评论区。</p>
+
+  <div class="board-ab-wrapper">
+    <!-- 云纹背景 -->
+    <div class="cloud-bg">
+      <div class="cloud-pattern" style="width:300px;height:300px;top:-80px;left:-60px;"></div>
+      <div class="cloud-pattern" style="width:250px;height:250px;top:40%;right:-40px;background:radial-gradient(ellipse at center,#4a8ab5 0%,transparent 70%);"></div>
+      <div class="cloud-pattern" style="width:200px;height:200px;bottom:-50px;left:30%;background:radial-gradient(ellipse at center,#c97a4a 0%,transparent 70%);"></div>
+    </div>
+
+    <div class="board-ab-content">
+
+      <!-- 屈原发帖 -->
+      <div class="quyuan-post">
+        <div class="avatar-quyuan">
+          <svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 014 4v4a4 4 0 01-8 0V8a4 4 0 014-4m0-2a6 6 0 00-6 6v4a6 6 0 1012 0V8a6 6 0 00-6-6zm-6 14h12v2H6z"/></svg>
+        </div>
+        <div class="post-body">
+          <div class="post-header">
+            <span class="post-name">屈原</span>
+            <span class="post-time">3 小时前</span>
+          </div>
+          <div class="bubble-green">
+            被放逐了……<br>
+            写了点东西，你们看看吧。
+            <span class="lisao-badge">📜 离骚<br>「路漫漫其修远兮，吾将上下而求索」</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 分隔说明 -->
+      <div class="fisherman-note">
+        渔父身份备注（或为真人，或为文学虚构形象）
+      </div>
+
+      <!-- 渔父评论标题 -->
+      <div class="comment-section-title">
+        <span>💬 评论 (1)</span>
+        <span class="title-highlight">渔父评论</span>
+      </div>
+
+      <!-- 渔父评论 -->
+      <div class="yu-fu-comment">
+        <div class="avatar-yufu">
+          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </div>
+        <div class="post-body">
+          <div class="post-header">
+            <span class="post-name" style="color:#4a7c9b;">渔父</span>
+            <span class="post-time">2 小时前</span>
+          </div>
+          <div class="bubble-blue">
+            你不是三闾大夫吗？<br>
+            怎么落到这般境地？
+            <span class="original-text-tag">（睿智提问）</span>
+          </div>
+          <div class="original-text-full">
+            📖 子非三闾大夫与？何故至于斯？
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== 展板 C：评论区激辩 ========== -->
+<section class="exhibition-section" id="board-c">
+  <span class="section-label">展板 C</span>
+  <h2 class="section-title" style="color:#c0392b;">评论区激辩</h2>
+  <p class="section-desc">「举世皆浊」vs「与世推移」——两千年前的朋友圈评论区大战。</p>
+
+  <div class="board-c-wrapper">
+    <div class="red-deco-top"></div>
+
+    <div class="board-c-header">
+      <div class="board-c-avatar-large">
+        <svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="35" r="22" fill="#4a3728"/>
+          <ellipse cx="50" cy="80" rx="30" ry="22" fill="#4a3728"/>
+          <path d="M38 28 Q50 18 62 28" stroke="#c9b896" stroke-width="2.5" fill="none"/>
+          <circle cx="42" cy="32" r="2" fill="#c9b896"/>
+          <circle cx="58" cy="32" r="2" fill="#c9b896"/>
+          <path d="M44 44 Q50 49 56 44" stroke="#c9b896" stroke-width="2" fill="none"/>
+          <rect x="35" y="12" width="30" height="8" rx="3" fill="#2a2218"/>
+          <rect x="42" y="8" width="16" height="6" rx="2" fill="#2a2218"/>
+          <path d="M55 14 Q65 8 70 18 L58 20Z" fill="#2a2218"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="debate-container">
+
+      <!-- 第一轮：渔父 → 屈原 -->
+      <div class="debate-row right">
+        <div class="debate-avatar-sm quyuan">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 14c-4 0-8 1.5-8 4v2h16v-2c0-2.5-4-4-8-4z"/></svg>
+        </div>
+        <div class="debate-bubble green">
+          圣人不凝滞于物，而能与世推移
+        </div>
+      </div>
+      <div class="debate-note right">
+        💡 白梭句：圣人不拘泥于外物，能随世变化而灵活应对。
+      </div>
+
+      <!-- 第二轮：渔父回复 -->
+      <div class="debate-row">
+        <div class="debate-avatar-sm yufu">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 14c-4 0-8 1.5-8 4v2h16v-2c0-2.5-4-4-8-4z"/></svg>
+        </div>
+        <div class="debate-bubble blue">
+          渔父演至，而能与世推移
+        </div>
+      </div>
+      <div class="debate-note">
+        🔑 关键句：渔父劝导屈原要随遇而安，不固执己见。
+      </div>
+
+      <!-- 第三轮：屈原反击 -->
+      <div class="debate-row right">
+        <div class="debate-avatar-sm quyuan">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 14c-4 0-8 1.5-8 4v2h16v-2c0-2.5-4-4-8-4z"/></svg>
+        </div>
+        <div class="debate-bubble green">
+          举世皆浊我独清，<br>众人皆醉我独醒
+        </div>
+      </div>
+      <div class="debate-note right">
+        🔑 关键句：公然抒发自己清醒的独立人格。
+      </div>
+
+      <!-- 第四轮：渔父沧浪歌 -->
+      <div class="debate-row">
+        <div class="debate-avatar-sm yufu">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 14c-4 0-8 1.5-8 4v2h16v-2c0-2.5-4-4-8-4z"/></svg>
+        </div>
+        <div class="debate-bubble blue">
+          沧浪之水清兮，可以濯吾缨；<br>
+          沧浪之水浊兮，可以濯吾足
+        </div>
+      </div>
+      <div class="debate-note">
+        🔑 关键句：公言顺应形势，随遇而安。
+      </div>
+
+      <!-- 第五轮：屈原最终立场 -->
+      <div class="debate-row right">
+        <div class="debate-avatar-sm quyuan">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 14c-4 0-8 1.5-8 4v2h16v-2c0-2.5-4-4-8-4z"/></svg>
+        </div>
+        <div class="debate-bubble green">
+          举世皆浊我独清，<br>众人皆醉我独醒
+        </div>
+      </div>
+      <div class="debate-note right">
+        🔑 关键句：再次重申自己的立场。
+      </div>
+
+      <!-- 第六轮：渔父最后回应 -->
+      <div class="debate-row">
+        <div class="debate-avatar-sm yufu">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 14c-4 0-8 1.5-8 4v2h16v-2c0-2.5-4-4-8-4z"/></svg>
+        </div>
+        <div class="debate-bubble blue">
+          沧浪之水清兮，可以濯吾缨；<br>
+          沧浪之水浊兮，可以濯吾足
+        </div>
+      </div>
+
+      <!-- 考点链接 -->
+      <div class="exam-link">
+        <div class="exam-icon">✓</div>
+        <span class="exam-text">🎯 考点链接：《渔父》篇阅读理解高频题</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== 展板 D：最后回复 ========== -->
+<section class="exhibition-section" id="board-d">
+  <span class="section-label">展板 D</span>
+  <h2 class="section-title" style="color:#C00000;">屈原的最后回复</h2>
+  <p class="section-desc">整个展览的情绪最低点——屈原选择以死明志。</p>
+
+  <div class="board-d-wrapper">
+    <div class="board-d-main-text">
+      宁赴湘流，<br>葬于江鱼之腹中
+    </div>
+    <div class="board-d-divider"></div>
+    <div class="board-d-sub">
+      这是屈原的最后一条回复，再无争辩
+    </div>
+
+    <!-- 屈原剪影 SVG -->
+    <div class="board-d-silhouette">
+      <svg viewBox="0 0 200 350" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="silGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#fff" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <!-- 头部 -->
+        <ellipse cx="100" cy="35" rx="18" ry="22" fill="url(#silGrad)"/>
+        <!-- 发髻 -->
+        <ellipse cx="100" cy="16" rx="10" ry="8" fill="url(#silGrad)"/>
+        <!-- 身体/衣袍 -->
+        <path d="M75 55 Q70 100 65 180 Q62 260 70 330 L130 330 Q138 260 135 180 Q130 100 125 55 Z" fill="url(#silGrad)"/>
+        <!-- 飘带 -->
+        <path d="M125 80 Q155 120 145 180 Q140 210 150 250" stroke="url(#silGrad)" stroke-width="4" fill="none"/>
+        <!-- 手臂 -->
+        <path d="M75 75 Q55 110 60 140" stroke="url(#silGrad)" stroke-width="5" fill="none"/>
+      </svg>
+    </div>
+    <div class="water-effect"></div>
+  </div>
+</section>
+
+
+<!-- ========== 展板 E：后人留言 ========== -->
+<section class="exhibition-section" id="board-e">
+  <span class="section-label">展板 E</span>
+  <h2 class="section-title" style="color:#8b7355;">后世文人观点</h2>
+  <p class="section-desc">从苏轼到杨万里，历代文人在屈原面前留下的回响。</p>
+
+  <div class="board-e-wrapper">
+
+    <!-- 左侧竹子装饰 SVG -->
+    <div class="bamboo-deco">
+      <svg viewBox="0 0 120 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="0" x2="30" y2="500" stroke="#4a7c4e" stroke-width="4"/>
+        <line x1="30" y1="80" x2="55" y2="65" stroke="#4a7c4e" stroke-width="2"/>
+        <line x1="30" y1="80" x2="55" y2="95" stroke="#4a7c4e" stroke-width="2"/>
+        <ellipse cx="55" cy="65" rx="18" ry="6" fill="#5a9c5e" opacity="0.4"/>
+        <ellipse cx="55" cy="95" rx="18" ry="6" fill="#5a9c5e" opacity="0.4"/>
+        <line x1="30" y1="200" x2="52" y2="185" stroke="#4a7c4e" stroke-width="2"/>
+        <line x1="30" y1="200" x2="52" y2="215" stroke="#4a7c4e" stroke-width="2"/>
+        <ellipse cx="52" cy="185" rx="16" ry="5" fill="#5a9c5e" opacity="0.4"/>
+        <ellipse cx="52" cy="215" rx="16" ry="5" fill="#5a9c5e" opacity="0.4"/>
+        <line x1="30" y1="340" x2="54" y2="325" stroke="#4a7c4e" stroke-width="2"/>
+        <line x1="30" y1="340" x2="54" y2="355" stroke="#4a7c4e" stroke-width="2"/>
+        <ellipse cx="54" cy="325" rx="17" ry="5" fill="#5a9c5e" opacity="0.4"/>
+        <ellipse cx="54" cy="355" rx="17" ry="5" fill="#5a9c5e" opacity="0.4"/>
+        <line x1="28" y1="0" x2="28" y2="500" stroke="#3a6c3e" stroke-width="1" opacity="0.3"/>
+      </svg>
+    </div>
+    <div class="bamboo-deco right">
+      <svg viewBox="0 0 120 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="0" x2="30" y2="500" stroke="#4a7c4e" stroke-width="4"/>
+        <line x1="30" y1="120" x2="53" y2="105" stroke="#4a7c4e" stroke-width="2"/>
+        <line x1="30" y1="120" x2="53" y2="135" stroke="#4a7c4e" stroke-width="2"/>
+        <ellipse cx="53" cy="105" rx="16" ry="5" fill="#5a9c5e" opacity="0.4"/>
+        <ellipse cx="53" cy="135" rx="16" ry="5" fill="#5a9c5e" opacity="0.4"/>
+        <line x1="30" y1="280" x2="55" y2="265" stroke="#4a7c4e" stroke-width="2"/>
+        <line x1="30" y1="280" x2="55" y2="295" stroke="#4a7c4e" stroke-width="2"/>
+        <ellipse cx="55" cy="265" rx="17" ry="5" fill="#5a9c5e" opacity="0.4"/>
+        <ellipse cx="55" cy="295" rx="17" ry="5" fill="#5a9c5e" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <!-- 右下角荷花装饰 SVG -->
+    <div class="lotus-deco">
+      <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="80" cy="140" rx="60" ry="15" fill="#c4a882" opacity="0.3"/>
+        <path d="M80 140 Q80 90 80 50 Q70 80 60 120" fill="#d4b896" opacity="0.2"/>
+        <path d="M80 140 Q85 95 90 55 Q95 85 105 118" fill="#d4b896" opacity="0.2"/>
+        <path d="M80 140 Q75 100 70 65 Q60 85 55 115" fill="#e4c8a6" opacity="0.15"/>
+        <ellipse cx="80" cy="45" rx="12" ry="18" fill="#e8cca8" opacity="0.2"/>
+        <ellipse cx="68" cy="55" rx="10" ry="16" fill="#e0c4a0" opacity="0.15"/>
+        <ellipse cx="92" cy="55" rx="10" ry="16" fill="#e0c4a0" opacity="0.15"/>
+      </svg>
+    </div>
+
+    <!-- 后人留言卡片列表 -->
+
+    <!-- 苏轼 vs 林逋 -->
+    <div class="legacy-card">
+      <div class="legacy-avatar">📜</div>
+      <div class="legacy-name-tag">苏轼</div>
+      <div class="legacy-quote">一手文久未奉</div>
+      <div class="legacy-author">林逋</div>
+    </div>
+
+    <div class="legacy-card">
+      <div class="legacy-avatar">📜</div>
+      <div class="legacy-name-tag">林逋</div>
+      <div class="legacy-quote">等春雨原，楚謂间唯</div>
+      <div class="legacy-author"></div>
+    </div>
+
+    <!-- 梁鼎芬 vs 杜甫 -->
+    <div class="legacy-card">
+      <div class="legacy-avatar">📜</div>
+      <div class="legacy-name-tag">梁鼎芬</div>
+      <div class="legacy-quote">一咏前原，風肯之原</div>
+      <div class="legacy-author">杜甫</div>
+    </div>
+
+    <div class="legacy-card">
+      <div class="legacy-avatar">📜</div>
+      <div class="legacy-name-tag">杜甫</div>
+      <div class="legacy-quote">南汝斗周辜，而它之拖，<br>孥亢得也，等者宰人村。</div>
+      <div class="legacy-author"></div>
+    </div>
+
+    <!-- 陆游 -->
+    <div class="legacy-card">
+      <div class="legacy-avatar">📜</div>
+      <div class="legacy-name-tag">陆游</div>
+      <div class="legacy-quote">咏待乔之去, 万蒙雨之相,<br>天是韭非恩, 寄胡文千去。</div>
+      <div class="legacy-author"></div>
+    </div>
+
+    <!-- 辛弃疾 -->
+    <div class="legacy-card">
+      <div class="legacy-avatar">📜</div>
+      <div class="legacy-name-tag">辛弃疾</div>
+      <div class="legacy-quote">楚识青春，唉戚痕言。</div>
+      <div class="legacy-author"></div>
+    </div>
+
+    <!-- 杨万里 -->
+    <div class="legacy-card">
+      <div class="legacy-avatar">📜</div>
+      <div class="legacy-name-tag">杨万里</div>
+      <div class="legacy-quote">还不想去省，冷名走奇，<br>风秦春山，于清有之将。</div>
+      <div class="legacy-author"></div>
+    </div>
+
+    <div class="legacy-footer">
+      <span class="legacy-footer-line">后世文人观点</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ========== 展板 F：互动区 ========== -->
+<section class="exhibition-section" id="board-f">
+  <span class="section-label">展板 F</span>
+  <h2 class="section-title" style="color:#2d5a7b;">观众互动区</h2>
+  <p class="section-desc">如果你是屈原的朋友，你会怎么评论？（便利贴留言墙）</p>
+
+  <div class="board-f-wrapper">
+    <div class="classroom-bg"></div>
+    
+    <div style="position:relative;z-index:1;padding-bottom:60px;">
+      <div class="cork-board">
+        <div class="cork-frame"></div>
+
+        <div class="sticky-notes-grid">
+
+          <!-- 第一排 -->
+          <div class="sticky-note blue" style="--rot:-2.5deg;">
+            <div class="pin blue"></div>
+            坚守本心太难了 😮‍💨<br><span class="note-sketch">🧘‍♂️</span>
+          </div>
+          <div class="sticky-note pink" style="--rot:1.8deg;">
+            <div class="pin red"></div>
+            坚守本心太难了<br><span class="note-sketch">😤❤️</span>
+          </div>
+          <div class="sticky-note yellow" style="--rot:-0.8deg;">
+            <div class="pin yellow"></div>
+            我会劝屈原<br>归隐山林<br><span class="note-sketch">🌿</span>
+          </div>
+          <div class="sticky-note green" style="--rot:2.2deg;">
+            <div class="pin green"></div>
+            并不是谁都能做<br>屈原的…<br><span class="note-sketch">🙏❤️</span>
+          </div>
+
+          <!-- 第二排 -->
+          <div class="sticky-note yellow" style="--rot:1.5deg;">
+            <div class="pin orange"></div>
+            该怎么办呢…<br>纠结…<br><span class="note-sketch">🤔</span>
+          </div>
+          <div class="sticky-note pink" style="--rot:-2deg;">
+            <div class="pin purple"></div>
+            对苦命绝子<br>打抱不平！<br><span class="note-sketch">💪❤️</span>
+          </div>
+          <div class="sticky-note blue" style="--rot:0.8deg;">
+            <div class="pin blue"></div>
+            坚守本心太难了<br><span class="note-sketch">🫠☁️</span>
+          </div>
+          <div class="sticky-note yellow" style="--rot:-1.2deg;">
+            <div class="pin yellow"></div>
+            「我不赞同<br>个人观点<br>仅代表个人观点」<br>—某生上观<br><span class="note-sketch">✍️</span>
+          </div>
+
+          <!-- 第三排 -->
+          <div class="sticky-note pink" style="--rot:2.5deg;">
+            <div class="pin red"></div>
+            对苦命绝子<br>打抱不平！<br><span class="note-sketch">❤️🌹</span>
+          </div>
+          <div class="sticky-note green" style="--rot:-1.8deg;">
+            <div class="pin green"></div>
+            坚守他：<br>我敬你是条汉子，<br>大丈夫当如是！<br><span class="note-sketch">🫡✊</span>
+          </div>
+          <div class="sticky-note blue" style="--rot:1deg;">
+            <div class="pin purple"></div>
+            先看我的吧：<br>我愿意今日留字于<br>此。<br><span class="note-sketch">✍️</span>
+          </div>
+          <div class="sticky-note orange" style="--rot:-0.5deg;">
+            <div class="pin red"></div>
+            学以致用而已。<br><span class="note-sketch">📝</span>
+          </div>
+
+        </div>
+
+        <div class="cork-board-header">高一 11 班</div>
+        
+        <div class="pens-area">
+          <div class="pen pen-blue"></div>
+          <div class="pen pen-red"></div>
+          <div class="pen pen-orange"></div>
+          <div class="pen pen-yellow"></div>
+          <div class="pen pen-green"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== 走廊全景总览 ========== -->
+<section class="exhibition-section" id="overview">
+  <span class="section-label">布展总览</span>
+  <h2 class="section-title" style="color:#333;">走廊墙面规划</h2>
+  <p class="section-desc">包四中高一11班走廊墙面 · 约6米宽 · 观众动线：从左至右</p>
+
+  <div class="corridor-overview">
+    <div class="corridor-inner">
+      
+      <div class="zone zone-A">
+        <div class="zone-label">屈原主页</div>
+        <div class="zone-name">A 区<br>发帖</div>
+        <div class="zone-arrow">→</div>
+      </div>
+
+      <div class="zone zone-B">
+        <div class="zone-label">渔父初评</div>
+        <div class="zone-name">B 区<br>评论</div>
+        <div class="zone-arrow">→</div>
+      </div>
+
+      <div class="zone zone-C">
+        <div class="zone-label">辩论区</div>
+        <div class="zone-name">C 区<br>激辩核心</div>
+        <div class="zone-arrow">→</div>
+      </div>
+
+      <div class="zone zone-D">
+        <div class="zone-label">古人箴言</div>
+        <div class="zone-name">D 区<br>最后回复</div>
+        <div class="zone-arrow">→</div>
+      </div>
+
+      <div class="zone zone-E">
+        <div class="zone-label">玉城更韵诗</div>
+        <div class="zone-name">E 区<br>后人留言</div>
+        <div class="zone-arrow">→</div>
+      </div>
+
+      <div class="zone zone-F">
+        <div class="zone-label">互动区</div>
+        <div class="zone-name">F 区<br>便利贴墙</div>
+      </div>
+
+    </div>
+
+    <div class="flow-arrow">观众动线方向 ↓ 刷屈原的朋友圈 → 看评论区「吵起来」→ 自己留言</div>
+
+    <div style="text-align:center; margin-top:32px;">
+      <a href="展区详细布局说明.html" target="_blank" rel="noopener" class="expand-btn" style="text-decoration:none;display:inline-flex;">
+        <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+        查看详细布局说明 →
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== 页脚 ========== -->
+<footer style="text-align:center;padding:50px 20px;color:rgba(255,255,255,0.3);font-size:13px;letter-spacing:2px;line-height:2;">
+  <p>如果屈原有朋友圈 —— 屈原与渔父的跨时空对话</p>
+  <p>文化步道策展方案 | 包四中高一 11 班 | 2026 年 6 月</p>
+  <p style="margin-top:12px;font-size:12px;opacity:0.5;">基于《楚辞·渔父》原文转译 · 所有引用均标注出处</p>
+</footer>
+
+</body>
+</html>

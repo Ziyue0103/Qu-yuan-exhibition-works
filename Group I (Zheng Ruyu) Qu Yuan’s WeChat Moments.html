@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>策展方案 · 屈原有朋友圈 —— 参赛终版</title>
+<style>
+/* ============ 全局 ============ */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family: "思源宋体","Source Han Serif CN","Noto Serif SC","宋体",SimSun,serif;
+  background:#ecebe4; color:#1a1a1a; line-height:1.85; font-size:15px;
+}
+.page{max-width:1000px;margin:0 auto;padding:0 40px 60px;}
+
+/* ============ 封面 ============ */
+.cover{
+  background:linear-gradient(155deg,#0f1729 0%,#1e2d4a 40%,#162238 70%,#0f1729 100%);
+  color:#eaf0ff; border-radius:0 0 8px 8px; padding:60px 56px 48px;
+  margin-bottom:0; position:relative; overflow:hidden; text-align:center;
+}
+.cover::before{
+  content:"朋友圈"; font-size:180px; opacity:0.03; position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:"楷体",KaiTi,serif; white-space:nowrap; letter-spacing:24px;
+}
+.cover::after{
+  content:""; position:absolute; bottom:0; left:0; right:0; height:120px;
+  background:linear-gradient(transparent,rgba(15,23,41,0.6));
+  pointer-events:none;
+}
+.cover-badge{
+  display:inline-block; border:1px solid #6da3e0; color:#6da3e0;
+  padding:4px 22px; font-size:12px; letter-spacing:4px; margin-bottom:22px;
+  font-family:"黑体",SimHei,sans-serif; position:relative; z-index:1;
+}
+.cover h1{
+  font-size:38px; font-family:"楷体",KaiTi,serif; letter-spacing:6px;
+  color:#eaf0ff; text-shadow:0 2px 16px rgba(0,0,0,.45); margin-bottom:10px;
+  position:relative; z-index:1;
+}
+.cover h2{
+  font-size:17px; color:#8ab4e8; font-family:"黑体",SimHei,sans-serif;
+  font-weight:400; position:relative; z-index:1; letter-spacing:2px;
+}
+.cover .meta-line{
+  margin-top:32px; font-size:13px; color:rgba(255,255,255,.35);
+  display:flex; justify-content:center; gap:36px; flex-wrap:wrap;
+  font-family:"黑体",SimHei,sans-serif; position:relative; z-index:1;
+}
+.cover .meta-line span{white-space:nowrap;}
+
+/* 封面后的衔接卡片 */
+.intro-card{
+  background:#fff; border:1px solid #d5d0c8; border-radius:0 0 6px 6px;
+  padding:28px 36px; margin-bottom:36px; font-size:13.5px; color:#555;
+  display:flex; gap:32px; flex-wrap:wrap; align-items:flex-start;
+}
+.intro-card .team-box{
+  flex:1; min-width:200px; padding:12px 18px;
+  background:#f8f6f0; border-radius:4px; border-left:3px solid #c8a050;
+}
+.intro-card .team-box h4{font-size:14px; margin-bottom:8px; color:#5a4020;}
+.intro-card .team-box p{font-size:12.5px; color:#666; line-height:1.7;}
+.intro-card .highlight-box{
+  flex:1; min-width:240px; padding:12px 18px;
+  background:#f0f4ff; border-radius:4px; border-left:3px solid #5070c8;
+}
+.intro-card .highlight-box h4{font-size:14px; margin-bottom:8px; color:#203060;}
+.intro-card .highlight-box p{font-size:12.5px; color:#555; line-height:1.7;}
+
+/* ============ 标题系统 ============ */
+.section-title{
+  font-size:22px; font-family:"楷体",KaiTi,serif; color:#1a2a40;
+  border-bottom:2px solid #c8a050; padding-bottom:8px; margin:40px 0 20px;
+}
+.sub-title{font-size:17px; margin:24px 0 12px; color:#3a4a60; font-weight:700;}
+.info-box{background:#f8f6f0; border-left:3px solid #c8a050; padding:14px 20px; border-radius:4px; margin:10px 0;font-size:13.5px;}
+.info-box.danger{background:#fff5f5;border-left-color:#c0392b;}
+.info-box.tip{background:#f0f8f0;border-left-color:#27ae60;}
+
+/* ============ 表格 ============ */
+table{
+  width:100%; border-collapse:collapse; margin:12px 0 20px; font-size:13.5px;
+  background:#fff; border-radius:4px; overflow:hidden;
+  box-shadow:0 1px 4px rgba(0,0,0,.06);
+}
+thead{background:#1a2a40; color:#eaf0ff;}
+thead th{padding:10px 14px; text-align:left; font-weight:500; font-size:13px;}
+tbody td{padding:9px 14px; border-bottom:1px solid #eee; vertical-align:top;}
+tbody tr:hover{background:#fafaf8;}
+.td-center{text-align:center;}
+.td-label{font-weight:700; color:#3a4a5a; background:#f8f6f0;}
+
+.badge{display:inline-block;padding:2px 10px;border-radius:3px;font-size:11.5px;font-weight:600;}
+.badge-green{background:#e0f5e0;color:#1a7a1a;}
+.badge-yellow{background:#fff3d0;color:#8a5a00;}
+.badge-red{background:#ffe0e0;color:#a03030;}
+
+/* ============ 朋友圈展板模拟 ============ */
+.wechat-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0;}
+.wechat-card{
+  background:#fff; border-radius:8px; overflow:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,.08); transition:transform .2s;
+}
+.wechat-card:hover{transform:translateY(-2px);}
+.wechat-card.full-width{grid-column:1/-1;}
+.wechat-header{
+  background:#1a2a40; color:#eaf0ff; padding:10px 18px;
+  font-size:13.5px; font-family:"黑体",SimHei,sans-serif; display:flex;
+  justify-content:space-between; align-items:center;
+}
+.wechat-body{padding:18px;background:#fafaf8;}
+.stage-tag{
+  font-size:11px; background:rgba(255,255,255,.15);
+  padding:2px 10px; border-radius:12px; color:rgba(255,255,255,.8);
+}
+.post-meta{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;}
+.avatar{
+  width:42px;height:42px;border-radius:6px;
+  background:linear-gradient(135deg,#4a6a9a,#6a8aba);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-family:"楷体",KaiTi,serif;flex-shrink:0;
+}
+.post-name{font-size:15px;font-weight:700;color:#1a1a2a;}
+.post-time{font-size:12px;color:#888;}
+.post-location{font-size:12px;color:#999;margin-top:2px;}
+.post-content{
+  background:#f0f4ff; border:1px solid #d0d8f0; border-radius:6px;
+  padding:14px 18px; margin:10px 0; font-size:15px; line-height:1.9;
+  white-space:pre-line; font-family:"楷体",KaiTi,"宋体",SimSun,serif;
+}
+.post-content.dark{background:#1a1a2a;color:#d0c8e0;border-color:#333;font-size:14.5px;}
+.post-tags{font-size:12px;color:#5070c0;margin:6px 0;}
+.reactions{
+  display:flex;gap:16px;font-size:12.5px;color:#888;
+  border-top:1px solid #eee;padding-top:8px;margin:8px 0;
+}
+.reactions .like{color:#c0392b;}
+.comments{
+  background:#fff; border-radius:4px; padding:8px 12px;
+  border:1px solid #eee; margin-top:8px;
+}
+.comment-item{
+  display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #f5f5f5;
+  font-size:13px; align-items:flex-start;
+}
+.comment-item:last-child{border-bottom:none;}
+.comment-name{color:#4060a0;font-weight:700;white-space:nowrap;min-width:fit-content;}
+.comment-text{color:#333;flex:1;}
+.comment-villain .comment-name{color:#c03030;}
+.comment-villain .comment-text{color:#883030;font-style:italic;}
+.no-comment{text-align:center;padding:16px;font-size:13px;color:#888;font-style:italic;}
+
+/* 隐藏小动态卡片 */
+.hidden-card{opacity:.85;}
+.hidden-card .wechat-header{background:#555;font-size:12px;}
+.hidden-card .post-content{font-size:14px;}
+
+/* 图片占位 */
+.post-img-placeholder{
+  width:100%;height:120px;border-radius:6px;display:flex;
+  align-items:center;justify-content:center;font-size:13px;
+  color:#888;margin-bottom:8px;border:1px dashed #ddd;
+}
+
+/* ============ 布展示意图 SVG 容器 ============ */
+.layout-diagram{
+  background:#fff; border:1px solid #ddd; border-radius:6px;
+  padding:0; margin:16px 0 24px; overflow:hidden;
+}
+
+/* ============ 检索条目 ============ */
+.search-item{
+  display:flex;gap:16px;align-items:flex-start;margin:10px 0;
+  padding:14px 18px;background:#fff;border-radius:4px;
+  border:1px solid #eee;font-size:13.5px;
+}
+.search-num{
+  width:32px;height:32px;border-radius:50%;background:#1a2a40;
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;flex-shrink:0;
+}
+.search-content{flex:1;line-height:1.7;}
+.search-content strong{color:#1a2a40;}
+
+/* ============ 角色卡片 ============ */
+.role-card{
+  background:#fff; border:1px solid #eee; border-radius:6px;
+  padding:16px 20px; margin:10px 0; font-size:14px;
+}
+.role-card h4{margin-bottom:8px;color:#1a2a40;font-size:16px;}
+
+/* ============ 答辩稿 ============ */
+.speech-block{
+  background:#fff; border:1px solid #eee; border-radius:6px;
+  padding:18px 24px; margin:12px 0; font-size:14px; line-height:2;
+}
+.speech-block h4{color:#c8a050;margin-bottom:8px;font-size:16px;}
+
+/* ============ 追问 ============ */
+.qa-block{
+  background:#fff; border:1px solid #eee; border-radius:6px;
+  padding:16px 20px; margin:12px 0; font-size:13.5px;
+}
+.qa-q{font-weight:700;color:#1a2a40;margin-bottom:10px;font-size:14px;}
+.qa-good{background:#e8f5e9;padding:10px 14px;border-radius:4px;margin:6px 0;font-size:13px;}
+.qa-bad{background:#fce4e4;padding:10px 14px;border-radius:4px;margin:6px 0;font-size:13px;}
+
+/* ============ 来源追溯 ============ */
+.chain-step{
+  display:flex;gap:14px;align-items:flex-start;margin:10px 0;
+  padding:14px 18px;background:#fff;border:1px solid #eee;border-radius:4px;
+  font-size:13.5px;
+}
+.chain-step-num{
+  width:30px;height:30px;border-radius:50%;background:#c8a050;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;
+  font-size:14px;flex-shrink:0;
+}
+.chain-step-content{flex:1;line-height:1.8;}
+
+/* ============ 分隔 ============ */
+hr.section-break{border:none;border-top:1px dashed #ddd;margin:32px 0;}
+
+/* ============ 页尾 ============ */
+.footer-note{
+  text-align:center;font-size:12px;color:#aaa;margin-top:36px;
+  padding-top:20px;border-top:2px solid #c8a050;
+}
+
+/* ============ 响应式 ============ */
+@media(max-width:720px){
+  .page{padding:0 16px 40px;}
+  .cover{padding:36px 20px 32px;}
+  .cover h1{font-size:26px;}
+  .wechat-wrap{grid-template-columns:1fr;}
+  .intro-card{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ==================== 封面 ==================== -->
+<div class="cover">
+  <div class="cover-badge">文 化 步 道 策 展 大 赛 · 参 赛 作 品</div>
+  <h1>屈原有朋友圈</h1>
+  <h2>—— 2300年前的社交达人日常 ——</h2>
+  <div class="meta-line">
+    <span>🎨 创意：组员提供</span>
+    <span>📋 方案：全组协作完善</span>
+    <span>📅 2026年</span>
+  </div>
+</div>
+
+<!-- 方案说明卡 -->
+<div class="intro-card">
+  <div class="team-box">
+    <h4>💡 创意来源（组员贡献）</h4>
+    <p>组员提出了"如果屈原有朋友圈"的核心创意，并撰写了6条完整版朋友圈动态（含定位、文案、话题标签、仿好友评论）及3条隐藏小动态。<br>该创意用Z世代熟悉的社交媒介重构屈原人生线，让历史人物从"爱国符号"变成能共情的"古代网友"。</p>
+  </div>
+  <div class="highlight-box">
+    <h4>📋 方案完善（全组协作）</h4>
+    <p>在组员创意基础上，全组共同完成了：选题三问、策展大纲、展区规划、展品设计、检索计划、资料收集与来源追溯、布展方案、答辩稿及追问准备——形成这份可直接提交的完整策展方案。</p>
+  </div>
+</div>
+
+<!-- ==================== 一、选题三问 ==================== -->
+<h2 class="section-title">一、选题三问</h2>
+
+<table>
+  <colgroup><col style="width:90px"><col></colgroup>
+  <tbody>
+    <tr><td class="td-label">是什么</td><td>以"屈原如果拥有微信朋友圈"为核心创意，用当代人熟悉的社交媒体交互形式（朋友圈动态、点赞评论、转发、定位、话题标签），重构屈原从少年立志、朝堂议政、遭贬流放，到创作《离骚》《怀沙》、投江殉志的完整人生脉络，把传统历史人物转化为有情绪、有吐槽、有共鸣的"古代网友"。</td></tr>
+    <tr><td class="td-label">为什么</td><td>打破传统屈原主题展"文献+画像+文物"的严肃叙事，用Z世代熟悉的语境消解历史的距离感，让观众跳出"屈原是爱国符号"的刻板印象，看见他作为普通人的失意、执着与浪漫，同时完成端午文化、楚辞精神的当代化传播。</td></tr>
+    <tr><td class="td-label">怎么做</td><td>以7块主题展板模拟屈原的朋友圈时间线（封面主页+5条动态+千年评论区），搭配仿真的好友评论（楚怀王、宋玉、上官大夫、渔父等）、话题标签、定位打卡，设置"给屈原留一条评论"的互动区，最终实现"看展 = 刷完屈原一生朋友圈"的沉浸式体验。</td></tr>
+  </tbody>
+</table>
+
+<hr class="section-break">
+
+<!-- ==================== 二、策展大纲 ==================== -->
+<h2 class="section-title">二、策展大纲</h2>
+
+<h3 class="sub-title">（一）是什么 —— 展览的核心</h3>
+<div class="info-box">
+  <strong>核心叙事：</strong>以"社交媒介转译历史叙事"为核心，不做宏大的学术考证，只做"有温度的人物还原"——
+  <ul style="margin:8px 0 0 18px;font-size:13.5px;line-height:2;">
+    <li>把《史记·屈原贾生列传》、楚辞文本中的关键节点，转化为带配图、带情绪的朋友圈动态</li>
+    <li>用"好友互动"补全历史留白：如屈原发《橘颂》动态，宋玉评论"先生之文，如橘之高洁"；遭贬离郢都发动态，渔父评论"世人皆浊，何不淈其泥而扬其波"</li>
+    <li>整体视觉采用"古风 + 微信界面"的混搭风格，每块展板就是一屏朋友圈界面，让观众一眼就能代入场景</li>
+  </ul>
+</div>
+
+<h3 class="sub-title">（二）为什么 —— 展览的价值</h3>
+<div class="info-box">
+  <strong>破圈价值：</strong>用年轻人熟悉的语境完成传统文化的"软科普"，避免说教感，让屈原从课本里的人物变成能共情的"古代网友"。<br><br>
+  <strong>情感价值：</strong>放大屈原"不被理解的坚持""对理想的执念"这些当代人也会共鸣的情绪，让观众读懂"爱国"从来不是抽象的口号，是一个人在困境里依然守住的底线。<br><br>
+  <strong>文化价值：</strong>把端午赛龙舟、包粽子的习俗，转化为"后人为屈子动态刷屏纪念"的趣味表达，让观众理解传统节日背后的精神内核。
+</div>
+
+<h3 class="sub-title">（三）叙事线</h3>
+<div class="info-box">
+  以「屈原的朋友圈时间线」为核心叙事逻辑，从入职左徒的满载任务，到出使齐国的外交谈判，到宪令被截的职场风波，到流放中仍坚持整理《九歌》《天问》的文官创作，再到汨罗江的千古诀别，最终落脚于跨越千年的当代共鸣。<br><br>
+  叙事主线是：<strong>屈原是一个真实地"上班"过的人</strong>——他起草法令、出访外交、整理礼乐、教导王子，他的挫折也是具体的职场政治事件，而非抽象的苦难符号。完全贴合用户刷朋友圈的沉浸式浏览习惯，把屈原的职场日常转化为一条可互动、有情绪递进的社交动态流。
+</div>
+
+<hr class="section-break">
+
+<!-- ==================== 三、展区规划 ==================== -->
+<h2 class="section-title">三、展区规划表</h2>
+
+<table>
+  <thead><tr><th style="width:60px;text-align:center;">展区</th><th>主题</th><th>核心问题</th><th style="width:120px;">墙面位置</th></tr></thead>
+  <tbody>
+    <tr><td class="td-center">0</td><td><strong>展览前言 · 引导牌</strong></td><td>"这里是屈原的朋友圈，请从入口开始刷"——简要说明展览规则与互动方式</td><td>入口处</td></tr>
+    <tr><td class="td-center">1</td><td><strong>朋友圈首页 · 账号主页</strong></td><td>2300年前的"三闾大夫"是什么样的人？</td><td>展览入口第一面墙</td></tr>
+    <tr><td class="td-center">2</td><td><strong>少年篇 · 郢都初入</strong></td><td>年轻时的屈原，对楚国的未来有怎样的期待？</td><td>入口后左侧墙面</td></tr>
+    <tr><td class="td-center">3</td><td><strong>鼎盛篇 · 作《橘颂》</strong></td><td>得意时的屈原，用橘树表达了怎样的人格追求？</td><td>左侧墙面延伸区</td></tr>
+    <tr><td class="td-center">4</td><td><strong>风波篇 · 宪令被截</strong></td><td>屈原起草的变法法令，为什么在送达楚王前就被截走了？这场职场政治事件如何改变他的命运？</td><td>中部左段</td></tr>
+    <tr><td class="td-center">5</td><td><strong>创作篇 · 流放中的文官</strong></td><td>被贬流放的屈原，在湘江边仍在写什么？他流放中的"工作成果"是哪些？</td><td>中部右段</td></tr>
+    <tr><td class="td-center">6</td><td><strong>诀别篇 · 汨罗终章</strong></td><td>屈原的选择，藏着怎样的家国信仰？</td><td>展览终点核心墙面</td></tr>
+    <tr><td class="td-center">互</td><td><strong>互动篇 · 千年评论区</strong></td><td>2300年后，你想对屈原说什么？</td><td>出口互动区</td></tr>
+  </tbody>
+</table>
+
+<h3 class="sub-title">布展示意图（走廊8米墙面布局）</h3>
+<div class="layout-diagram">
+<svg viewBox="0 0 960 280" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    text{font-family:"黑体","SimHei","Microsoft YaHei",sans-serif;}
+  </style>
+  <!-- 走廊背景 -->
+  <rect x="0" y="0" width="960" height="280" fill="#f5f5f0" rx="8"/>
+  <!-- 墙面 -->
+  <rect x="20" y="40" width="920" height="180" fill="#e8e4d8" rx="4" stroke="#c8c0b0" stroke-width="1"/>
+  <text x="480" y="30" text-anchor="middle" font-size="14" fill="#888">← 参观方向 · 走廊墙面 8m →</text>
+
+  <!-- 展区方块 -->
+  <!-- 0区 前言 -->
+  <rect x="30" y="58" width="60" height="144" fill="#2c3e50" rx="4" opacity="0.85"/>
+  <text x="60" y="120" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">前言</text>
+  <text x="60" y="140" text-anchor="middle" font-size="9" fill="#bbb">入口</text>
+
+  <!-- 1区 账号主页 -->
+  <rect x="105" y="58" width="100" height="144" fill="#1e3a5f" rx="4" opacity="0.9"/>
+  <text x="155" y="110" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">1区</text>
+  <text x="155" y="130" text-anchor="middle" font-size="10" fill="#add">账号主页</text>
+  <text x="155" y="148" text-anchor="middle" font-size="9" fill="#aaa">蓝白色调</text>
+
+  <!-- 2区 少年篇 -->
+  <rect x="220" y="58" width="100" height="144" fill="#2d5a27" rx="4" opacity="0.9"/>
+  <text x="270" y="110" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">2区</text>
+  <text x="270" y="130" text-anchor="middle" font-size="10" fill="#cfc">少年篇</text>
+  <text x="270" y="148" text-anchor="middle" font-size="9" fill="#cfc">暖绿色调</text>
+
+  <!-- 3区 鼎盛篇 -->
+  <rect x="335" y="58" width="100" height="144" fill="#8b6914" rx="4" opacity="0.9"/>
+  <text x="385" y="110" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">3区</text>
+  <text x="385" y="130" text-anchor="middle" font-size="10" fill="#ffd">鼎盛篇</text>
+  <text x="385" y="148" text-anchor="middle" font-size="9" fill="#ffd">暖黄色调</text>
+
+  <!-- 4区 低谷篇 -->
+  <rect x="450" y="58" width="100" height="144" fill="#3a4a5a" rx="4" opacity="0.9"/>
+  <text x="500" y="110" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">4区</text>
+  <text x="500" y="130" text-anchor="middle" font-size="10" fill="#bcd">低谷篇</text>
+  <text x="500" y="148" text-anchor="middle" font-size="9" fill="#bcd">灰蓝冷调</text>
+
+  <!-- 5区 流放篇 -->
+  <rect x="565" y="58" width="100" height="144" fill="#2a3a4a" rx="4" opacity="0.9"/>
+  <text x="615" y="110" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">5区</text>
+  <text x="615" y="130" text-anchor="middle" font-size="10" fill="#abd">流放篇</text>
+  <text x="615" y="148" text-anchor="middle" font-size="9" fill="#abd">冷色调</text>
+
+  <!-- 6区 诀别篇 -->
+  <rect x="680" y="58" width="120" height="144" fill="#1a1020" rx="4" stroke="#3a1a3a" stroke-width="1.5"/>
+  <text x="740" y="110" text-anchor="middle" font-size="11" fill="#d4a0e0" font-weight="700">6区</text>
+  <text x="740" y="130" text-anchor="middle" font-size="10" fill="#b8a0c8">诀别篇</text>
+  <text x="740" y="148" text-anchor="middle" font-size="9" fill="#8866aa">全黑暗调</text>
+
+  <!-- 互动区 -->
+  <rect x="815" y="58" width="110" height="144" fill="#1a3a1a" rx="4" opacity="0.9"/>
+  <text x="870" y="110" text-anchor="middle" font-size="11" fill="#90d890" font-weight="700">互动区</text>
+  <text x="870" y="130" text-anchor="middle" font-size="10" fill="#90d890">千年评论</text>
+  <text x="870" y="148" text-anchor="middle" font-size="9" fill="#90d890">出口</text>
+
+  <!-- 情绪弧线 -->
+  <polyline points="60,210 155,200 270,195 385,190 500,205 615,215 740,230 870,200"
+    fill="none" stroke="#c8a050" stroke-width="2.5" stroke-dasharray="8,4"/>
+  <circle cx="60" cy="210" r="3" fill="#c8a050"/>
+  <circle cx="155" cy="200" r="3" fill="#c8a050"/>
+  <circle cx="270" cy="195" r="3" fill="#c8a050"/>
+  <circle cx="385" cy="190" r="3" fill="#c8a050"/>
+  <circle cx="500" cy="205" r="3" fill="#c8a050"/>
+  <circle cx="615" cy="215" r="3" fill="#c8a050"/>
+  <circle cx="740" cy="230" r="3" fill="#c8a050"/>
+  <circle cx="870" cy="200" r="3" fill="#c8a050"/>
+
+  <text x="480" y="252" text-anchor="middle" font-size="11" fill="#888">情绪弧线：意气风发 → 鼎盛明志 → 谷底沉郁 → 千古诀别（高潮）→ 千年共鸣（回暖）</text>
+  <text x="480" y="272" text-anchor="middle" font-size="10" fill="#aaa">注：3条隐藏小动态（种香草/思乡/自嘲）拍摄于展区过渡空间</text>
+</svg>
+</div>
+
+<hr class="section-break">
+
+<!-- ==================== 四、朋友圈展板预览（组员原创6条动态） ==================== -->
+<h2 class="section-title">四、朋友圈展板预览（组员原创 · 6条完整动态 + 3条隐藏）</h2>
+<p style="font-size:13px;color:#888;margin-bottom:14px;">以下7块展板的文案内容由组员创作，全组在此基础上完善了视觉方案与学术注释。</p>
+
+<div class="wechat-wrap">
+
+<!-- 展板1区：账号主页 -->
+<div class="wechat-card">
+  <div class="wechat-header">展板1区：账号主页 <span class="stage-tag">1区·展览入口</span></div>
+  <div class="wechat-body">
+    <div class="post-meta">
+      <div class="avatar" style="background:linear-gradient(135deg,#1a2a40,#3a5a8a);font-size:24px;">屈</div>
+      <div>
+        <div class="post-name">三闾大夫·屈原</div>
+        <div class="post-time">楚国 · 郢都</div>
+        <div class="post-location">📍 楚国·郢都 &nbsp;|&nbsp; 📷 满幅兰芷楚山</div>
+      </div>
+    </div>
+    <div style="font-size:13px;color:#333;margin:8px 0;background:#f0f4ff;padding:10px;border-radius:4px;">
+      <strong>个性签名：</strong>亦余心之所善兮，虽九死其犹未悔
+    </div>
+    <div style="font-size:12px;color:#888;display:flex;gap:20px;margin-top:8px;">
+      <span>好友可见：全部</span>
+      <span>好友数：12（含官方、亲友、百姓）</span>
+    </div>
+    <div class="info-box tip" style="margin-top:10px;font-size:12px;">✅ 展板注：主页背景使用满幅兰芷楚山手绘，昵称/签名/定位全部按用户提供的原文呈现。</div>
+  </div>
+</div>
+
+<!-- 展板2区：少年篇 -->
+<div class="wechat-card">
+  <div class="wechat-header">展板2区：入职篇·左徒上任 <span class="stage-tag">2区·左侧</span></div>
+  <div class="wechat-body">
+    <div class="post-meta">
+      <div class="avatar" style="background:linear-gradient(135deg,#2a5a20,#4a8a30);">屈</div>
+      <div>
+        <div class="post-name">三闾大夫·屈原</div>
+        <div class="post-time">约27岁 · 擢升左徒第一天</div>
+        <div class="post-location">📍 楚国郢都·王宫左徒官署</div>
+      </div>
+    </div>
+    <div class="post-img-placeholder" style="background:linear-gradient(135deg,#e8f5e8,#e0f0e0);">
+      🏛️ 竹简堆满案头，日晷刚过辰时（配图区）
+    </div>
+    <div class="post-content">今日正式上任左徒，领到三件事：
+一、修宪令，整理国家法度草案；
+二、接见齐国来使，议合纵之事；
+三、夜里还要给几位公子讲楚辞。
+
+竹简已堆到窗台了，先干活。</div>
+    <div class="post-tags">#左徒新官上任 #合纵联齐 #顺便还要上课</div>
+    <div class="reactions">
+      <span class="like">❤️ 楚怀王及26人觉得很赞</span>
+      <span>💬 3条评论</span>
+    </div>
+    <div class="comments">
+      <div class="comment-item"><div class="comment-name">楚怀王：</div><div class="comment-text">宪令草案务必三日内呈上，辛苦了。</div></div>
+      <div class="comment-item"><div class="comment-name">宋玉：</div><div class="comment-text">先生今日起草的是哪条法令，晚辈想来观摩。</div></div>
+      <div class="comment-item"><div class="comment-name">景差：</div><div class="comment-text">齐国来使很难缠的，先生多带点竹简去。</div></div>
+    </div>
+    <div class="info-box tip" style="margin-top:10px;font-size:12px;">📌 史料依据：《史记》载"屈原为楚怀王左徒，入则与王图议国事，以出号令；出则接遇宾客，应对诸侯。"——这正是屈原的标准工作日。</div>
+  </div>
+</div>
+
+<!-- 展板3区：外交篇·出使齐国-->
+<div class="wechat-card">
+  <div class="wechat-header">展板3区：出差篇·出使齐国 <span class="stage-tag">3区·左侧延伸</span></div>
+  <div class="wechat-body">
+    <div class="post-meta">
+      <div class="avatar" style="background:linear-gradient(135deg,#8b6914,#b8941e);">屈</div>
+      <div>
+        <div class="post-name">三闾大夫·屈原</div>
+        <div class="post-time">出差第十七天 · 临淄城外驿馆</div>
+        <div class="post-location">📍 齐国·临淄·楚使驿馆</div>
+      </div>
+    </div>
+    <div class="post-img-placeholder" style="background:linear-gradient(135deg,#fff8e0,#fffde0);">
+      🛖 齐国临淄城楼，驿馆案头的楚国外交竹简（配图区）
+    </div>
+    <div class="post-content">今日终于面见齐威王，谈合纵盟约。
+齐国宰相问：楚国当真能牵制秦国东进？
+我答：六国若各守一隅，秦吞天下不过十年。
+
+谈到入夜，合约文书算是初步谈妥。
+还有三件随行的宪令草稿没改完，带回郢都再说。</div>
+    <div class="post-tags">#出差中 #合纵联齐 #顺便谈判顺便改稿</div>
+    <div class="reactions">
+      <span class="like">❤️ 楚怀王及31人觉得很赞</span>
+      <span>💬 3条评论</span>
+    </div>
+    <div class="comments">
+      <div class="comment-item"><div class="comment-name">楚怀王：</div><div class="comment-text">盟约条款回来详谈，辛苦了。</div></div>
+      <div class="comment-item"><div class="comment-name">宋玉：</div><div class="comment-text">先生也太忙了，出差还带稿子。</div></div>
+      <div class="comment-item comment-villain"><div class="comment-name">上官大夫：</div><div class="comment-text">合纵之策过于天真，齐国靠不住。&nbsp;<span style="font-size:11px;color:#999;">（政敌意见）</span></div></div>
+    </div>
+    <div class="info-box tip" style="margin-top:8px;font-size:12px;">📌 史料依据：《史记》载屈原"使于齐"，楚怀王时期屈原主导推行合纵联齐政策，是楚国对秦外交的核心操盘手。</div>
+  </div>
+</div>
+
+<!-- 展板4区：风波篇·宪令被截 -->
+<div class="wechat-card">
+  <div class="wechat-header">展板4区：风波篇·宪令被截 <span class="stage-tag">4区·中部左段</span></div>
+  <div class="wechat-body">
+    <div class="post-meta">
+      <div class="avatar" style="background:linear-gradient(135deg,#3a3a5a,#5a5a8a);">屈</div>
+      <div>
+        <div class="post-name">三闾大夫·屈原</div>
+        <div class="post-time">左徒任内 · 宪令草案呈交前夕</div>
+        <div class="post-location">📍 郢都·左徒官署·深夜</div>
+      </div>
+    </div>
+    <div class="post-img-placeholder" style="background:linear-gradient(135deg,#e8e8f8,#f0f0ff);">
+      📜 烛光下的宪令竹简，墨迹未干（配图区）
+    </div>
+    <div class="post-content">改了十二遍的宪令草案，今日准备呈交大王。
+其中三条：
+一、限制贵族兼并土地；
+二、严格奖惩军功制度；
+三、统一楚国度量衡。
+
+结果——草案在送达前就被上官大夫"借阅"走了。
+他说"看看没事"。
+
+我盯着空竹简架，沉默了很久。</div>
+    <div class="post-tags">#宪令草案 #变法推进中 #这不是我的锅</div>
+    <div class="reactions">
+      <span class="like">❤️ 昭雎及9人觉得很赞</span>
+      <span>💬 3条评论</span>
+    </div>
+    <div class="comments">
+      <div class="comment-item"><div class="comment-name">宋玉：</div><div class="comment-text">先生，这已经是第几次了……</div></div>
+      <div class="comment-item"><div class="comment-name">昭雎：</div><div class="comment-text">你的变法思路明明是对的，只是得罪了太多人。</div></div>
+      <div class="comment-item comment-villain"><div class="comment-name">上官大夫：</div><div class="comment-text">哦，我只是随手翻了翻。草案嘛，还需要再打磨打磨。&nbsp;<span style="font-size:11px;color:#999;">（政敌）</span></div></div>
+    </div>
+    <div class="info-box tip" style="margin-top:8px;font-size:12px;">📌 史料依据：《史记》载"上官大夫与之同列，争宠而心害其能，怀王使屈原造为宪令，屈平属草稿未定，上官大夫见而欲夺之，屈平不与，因谗之曰……"——这是一场真实的职场政治事件，不是泛泛的"苦难"。</div>
+  </div>
+</div>
+
+<!-- 展板5区：创作篇·流放中的文官 -->
+<div class="wechat-card">
+  <div class="wechat-header">展板5区：创作篇·流放中的文官 <span class="stage-tag">5区·中部右段</span></div>
+  <div class="wechat-body">
+    <div class="post-meta">
+      <div class="avatar" style="background:linear-gradient(135deg,#2a3a4a,#3a4a5a);">屈</div>
+      <div>
+        <div class="post-name">三闾大夫·屈原</div>
+        <div class="post-time">流放沅湘期间 · 整理《九歌》初稿</div>
+        <div class="post-location">📍 沅湘·江畔草屋</div>
+      </div>
+    </div>
+    <div class="post-img-placeholder" style="background:linear-gradient(135deg,#d8e8f0,#e0eef8);">
+      📖 草屋烛火，竹简叠成一摞，墨砚未干（配图区）
+    </div>
+    <div class="post-content">今日把《九歌》的《湘君》《湘夫人》又改了一遍。
+这是整理楚地民间祭祀乐歌的第十七个月了。
+
+流放地的民间仪式，调式和郢都的大不一样——
+比朝堂音乐自由，反而更好写。
+
+《天问》也快收尾了，一百七十二个问句，
+问天，问地，问历史，问我自己。
+
+没有官印，没有会议，竹简倒是够用的。</div>
+    <div class="post-tags">#九歌整理中 #天问172问 #流放期的文学产出</div>
+    <div class="reactions">
+      <span class="like">❤️ 宋玉及8人觉得很赞</span>
+      <span>💬 3条评论</span>
+    </div>
+    <div class="comments">
+      <div class="comment-item"><div class="comment-name">宋玉：</div><div class="comment-text">先生，《九歌》的湘夫人那段，我已经抄了三遍了。</div></div>
+      <div class="comment-item"><div class="comment-name">景差：</div><div class="comment-text">《天问》真的有172个问句吗？我数了一下，好像是173个……</div></div>
+      <div class="comment-item comment-villain"><div class="comment-name">子兰：</div><div class="comment-text">人都被贬了还在写这些，不知所谓。&nbsp;<span style="font-size:11px;color:#999;">（政敌评论）</span></div></div>
+    </div>
+    <div class="info-box tip" style="margin-top:8px;font-size:12px;">📌 史料依据：《九歌》《天问》《九章》等楚辞名篇均作于屈原流放期间。《九歌》是屈原在楚地民间祭歌基础上整理加工的组诗，《天问》全篇172问，是现存中国最早的长篇哲理诗。——流放对屈原来说，是职务被剥夺，但"工作"从未停止。</div>
+  </div>
+</div>
+
+</div><!-- end wechat-wrap -->
+
+<!-- 展板6区：诀别篇（全宽） -->
+<div class="wechat-card full-width" style="margin-bottom:20px;">
+  <div class="wechat-header" style="background:#1a1020;color:#b8a0c8;">
+    展板6区：诀别篇·汨罗终章 · 最后一条动态 <span class="stage-tag" style="background:#3a1a3a;color:#d4a0e0;">6区·终点核心墙</span>
+  </div>
+  <div class="wechat-body" style="background:#141420;">
+    <div class="post-meta">
+      <div class="avatar" style="background:linear-gradient(135deg,#1a1a2a,#2a2a3a);border:1px solid #444;">屈</div>
+      <div>
+        <div class="post-name" style="color:#c8c0e0;">三闾大夫·屈原</div>
+        <div class="post-time" style="color:#888;">公元前278年 · 农历五月初五 · 约62岁</div>
+        <div class="post-location" style="color:#888;">📍 汨罗江·终此一生</div>
+      </div>
+    </div>
+    <div class="post-content dark" style="border-color:#333;">国破家倾，故土难归。
+宁赴湘流，葬于江鱼之腹中。
+安能以皓皓之白，而蒙世俗之尘埃乎。</div>
+    <div style="font-size:12px;color:#664466;margin:6px 0;">#怀沙绝笔 #以身殉志 #千古忠魂</div>
+    <div style="display:flex;gap:16px;font-size:13px;color:#555;border-top:1px solid #2a2a3a;border-bottom:1px solid #2a2a3a;padding:8px 0;margin:8px 0;">
+      <span>❤️ 0个点赞</span>
+      <span>💬 0条评论</span>
+    </div>
+    <div class="no-comment" style="background:#111220;color:#664466;padding:16px;font-size:13px;">
+      ✦ 禁止点赞 &nbsp; 禁止评论 &nbsp; 不可回复 ✦<br>
+      <span style="font-size:11px;color:#555;display:block;margin-top:6px;">（这条动态发出时，没有人来得及评论。）</span>
+      <span style="font-size:11px;color:#777;display:block;margin-top:6px;">公元前278年，秦将白起攻破郢都。屈原自沉汨罗江。<br>此后每年五月初五，后人以龙舟与粽子刷屏纪念——那是两千三百年来最长的一列留言。</span>
+    </div>
+  </div>
+</div>
+
+<!-- 互动区：千年评论区（全宽） -->
+<div class="wechat-card full-width" style="margin-bottom:28px;">
+  <div class="wechat-header" style="background:#1a3a1a;color:#90d890;">
+    互动展区：千年评论区 · 当代共鸣 <span class="stage-tag" style="background:#2a5a2a;color:#a0f0a0;">出口互动区</span>
+  </div>
+  <div class="wechat-body">
+    <div class="post-meta">
+      <div class="avatar" style="background:linear-gradient(135deg,#1a3a1a,#2a5a2a);">屈</div>
+      <div>
+        <div class="post-name" style="color:#2a3a6a;">三闾大夫·屈原（置顶动态）</div>
+        <div class="post-time">公元前278年发布 · 千年后持续有人评论</div>
+        <div class="post-location">📍 永久置顶</div>
+      </div>
+    </div>
+    <div class="post-content" style="background:#f0fff4;border-color:#4caf50;">千年风雨过，仍有人懂我赤诚。</div>
+    <div class="post-tags">#端午起源 #千年追思 #风骨永存</div>
+    <div class="reactions">
+      <span class="like">❤️ 跨越2300年的无数人觉得很赞</span>
+    </div>
+    <div class="comments" style="margin-top:10px;">
+      <div class="comment-item"><div class="comment-name">司马迁：</div><div class="comment-text">信而见疑，忠而被谤，千古一叹。</div></div>
+      <div class="comment-item"><div class="comment-name">李白：</div><div class="comment-text">屈子魂若在，万古一风流。</div></div>
+      <div class="comment-item"><div class="comment-name">苏轼：</div><div class="comment-text">一生坚守，不负山河不负心。</div></div>
+      <div class="comment-item"><div class="comment-name">文天祥：</div><div class="comment-text">忠魂垂青史，气节照千秋。</div></div>
+      <div class="comment-item" style="background:#f0fff4;border:1px dashed #4caf50;border-radius:4px;padding:10px;margin-top:10px;">
+        <div style="flex:1;">
+          <div style="font-size:12px;color:#2e7d32;margin-bottom:6px;">✍️ 你的评论（写在便利贴上，贴到这里）</div>
+          <div style="height:40px;border-bottom:1px dashed #ccc;width:80%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 隐藏小动态 -->
+<h3 class="sub-title">💡 附加展品（选配）—— 3条隐藏小动态</h3>
+<p style="font-size:13px;color:#555;margin-bottom:14px;">组员提供的3条隐藏动态，可穿插于各展区之间的过渡空间，丰富日常感与情绪层次。</p>
+
+<div class="wechat-wrap">
+  <div class="wechat-card hidden-card">
+    <div class="wechat-header">隐藏A：日常·种香草（可嵌3区过渡）</div>
+    <div class="wechat-body">
+      <div class="post-meta">
+        <div class="avatar" style="background:linear-gradient(135deg,#2a5a20,#4a8a30);">屈</div>
+        <div>
+          <div class="post-name">三闾大夫·屈原</div>
+          <div class="post-location">📍 三闾府·后院香草圃</div>
+        </div>
+      </div>
+      <div class="post-content">朝饮木兰之坠露，夕餐秋菊之落英。
+余生，与香草为伴。</div>
+      <div class="post-tags">#楚辞植物美学 #君子修身</div>
+      <div class="reactions"><span class="like">❤️ 宋玉及11人觉得很赞</span></div>
+    </div>
+  </div>
+  <div class="wechat-card hidden-card">
+    <div class="wechat-header">隐藏B：思乡（可嵌5区过渡）</div>
+    <div class="wechat-body">
+      <div class="post-meta">
+        <div class="avatar" style="background:linear-gradient(135deg,#2a3a5a,#4a5a7a);">屈</div>
+        <div>
+          <div class="post-name">三闾大夫·屈原</div>
+          <div class="post-location">📍 江南某处·不知几年了</div>
+        </div>
+      </div>
+      <div class="post-content">鸟飞反故乡兮，狐死必首丘。
+人远江湖，最念郢都。</div>
+      <div class="post-tags">#思乡 #郢都我回来了吗没有</div>
+      <div class="reactions"><span class="like">❤️ 渔父及3人觉得很赞</span></div>
+    </div>
+  </div>
+  <div class="wechat-card hidden-card">
+    <div class="wechat-header">隐藏C：自嘲（可嵌6区过渡）</div>
+    <div class="wechat-body">
+      <div class="post-meta">
+        <div class="avatar" style="background:linear-gradient(135deg,#4a3a20,#6a5a30);">屈</div>
+        <div>
+          <div class="post-name">三闾大夫·屈原</div>
+          <div class="post-location">📍 随便哪里都行</div>
+        </div>
+      </div>
+      <div class="post-content">民心可安，世道难安。
+我尽我心，不问归途。</div>
+      <div class="post-tags">#尽我心 #不问归途 #自嘲失败了</div>
+      <div class="reactions"><span class="like">❤️ 樵夫觉得很赞</span></div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-break">
+
+<!-- ==================== 五、展品清单 ==================== -->
+<h2 class="section-title">五、展品清单</h2>
+<table>
+  <thead><tr><th style="width:50px;text-align:center;">编号</th><th>展品名称</th><th>讲什么</th><th>媒介形式</th><th style="width:100px;">服务叙事环节</th></tr></thead>
+  <tbody>
+    <tr><td class="td-center">00</td><td>前言·策展说明牌</td><td>"这里是屈原的朋友圈，请从入口开始刷"——简要说明展览规则与互动方式</td><td>A4说明牌</td><td>引导入场</td></tr>
+    <tr><td class="td-center">01</td><td>屈原朋友圈主页展板</td><td>还原微信首页样式：昵称、签名、定位、背景图（满幅兰芷楚山），建立"古代人用朋友圈"的创意认知</td><td>拟物化平面展板</td><td>1区·账号主页</td></tr>
+    <tr><td class="td-center">02</td><td>「郢都打卡」动态展板</td><td>20岁入郢都的少年意气，楚怀王/宋玉/景差三人鼓励性评论，奠定温暖基调</td><td>手绘动态+模拟社交界面</td><td>2区·少年篇</td></tr>
+    <tr><td class="td-center">03</td><td>「橘颂明志」动态展板</td><td>壮年以橘自比的君子宣言；唐勒赞赏 vs 女媭担忧 vs 上官大夫酸评，三种声音对比；引出反派为后续被贬做铺垫</td><td>图文混排（橘树插画为主视觉）</td><td>3区·鼎盛篇</td></tr>
+    <tr><td class="td-center">04</td><td>「离骚·举世皆浊」动态展板</td><td>初次被贬后的情绪宣泄，渔父追问（文学虚构标注）成为全场最有哲思的对话</td><td>图文展板+放大渔父对话区</td><td>4区·低谷篇</td></tr>
+    <tr><td class="td-center">05</td><td>「路漫漫·求索」动态展板</td><td>长期流放中仍心系故国；楚顷襄王（冷漠）/子兰（恶评）/樵夫（暖评）形成三个阶层的声音对比</td><td>烟雨湘江插画+图文展板</td><td>5区·流放篇</td></tr>
+    <tr><td class="td-center">06</td><td>「汨罗绝笔」暗调展板</td><td>公元前278年最后一条动态，0点赞0评论的留白设计；底部附后人纪念方式说明</td><td>A1暗色调沉浸展板</td><td>6区·诀别篇</td></tr>
+    <tr><td class="td-center">07</td><td>「千年评论区」互动展板</td><td>司马迁/李白/苏轼/文天祥预设评论；留空白便利贴区供观众手写</td><td>可书写互动板+便利贴</td><td>互动区</td></tr>
+    <tr><td class="td-center" style="color:#888;">附A</td><td>隐藏动态：种香草日常</td><td>补充屈原日常温度，科普楚辞香草意象</td><td>小号展贴（可选）</td><td>3区过渡</td></tr>
+    <tr><td class="td-center" style="color:#888;">附B</td><td>隐藏动态：思乡</td><td>流放期情感层次补充，展示人物脆弱面</td><td>小号展贴（可选）</td><td>5区过渡</td></tr>
+    <tr><td class="td-center" style="color:#888;">附C</td><td>隐藏动态：自嘲</td><td>轻盈语气缓冲诀别前的沉重感</td><td>小号展贴（可选）</td><td>6区前过渡</td></tr>
+  </tbody>
+</table>
+
+<hr class="section-break">
+
+<!-- ==================== 六、时间规划 ==================== -->
+<h2 class="section-title">六、时间规划</h2>
+<table>
+  <thead><tr><th style="width:80px;text-align:center;">课时</th><th>任务</th><th>产出</th><th style="width:90px;">负责人</th></tr></thead>
+  <tbody>
+    <tr><td class="td-center">第1课时</td><td>选题三问讨论 + 确认"朋友圈"转译方案</td><td>选题三问表格</td><td>策展人</td></tr>
+    <tr><td class="td-center">第2课时</td><td>史料检索：《史记》《离骚》《渔父》《橘颂》关键节点验证</td><td>资料收集表</td><td>内容主编</td></tr>
+    <tr><td class="td-center">第3课时</td><td>策展大纲撰写（叙事线 + 展区规划7区 + 情绪弧线设计）</td><td>策展大纲、展区规划表</td><td>策展人+内容主编</td></tr>
+    <tr><td class="td-center">第4课时</td><td>撰写/修订6条朋友圈动态文案（含定位/话题/评论）</td><td>6块展板文案终稿</td><td>内容主编（组员供稿）</td></tr>
+    <tr><td class="td-center">第5课时</td><td>展品设计方案制作（展板视觉稿、配图方向、字体规范）</td><td>展品设计方案表</td><td>视觉主编</td></tr>
+    <tr><td class="td-center">第6课时</td><td>来源追溯：核实展板文案引用诗句/史料来源，标注争议项</td><td>来源追溯链</td><td>内容主编</td></tr>
+    <tr><td class="td-center">第7课时</td><td>展板打印制作 + 布展上墙（7块主展板 + 3条隐藏动态可选）</td><td>实体展板</td><td>全员</td></tr>
+    <tr><td class="td-center">第8课时</td><td>互动区搭建 + 开展 + 观众评论收集 + 策展标准自评</td><td>互动区实物+自评表</td><td>媒介主编</td></tr>
+    <tr><td class="td-center">第9课时</td><td>答辩稿撰写 + 答辩彩排</td><td>完整答辩稿</td><td>全员</td></tr>
+  </tbody>
+</table>
+
+<hr class="section-break">
+
+<!-- ==================== 七、分工 ==================== -->
+<h2 class="section-title">七、分工表</h2>
+<div class="role-card"><h4>🎬 策展人（组长）</h4><ul><li>总体方案设计与叙事线把控</li><li>撰写选题三问、策展大纲、答辩稿</li><li>答辩当天主要讲述</li></ul></div>
+<div class="role-card"><h4>📖 内容主编</h4><ul><li>史料检索与资料收集（《史记》《离骚》《渔父》等）</li><li>策划6条朋友圈动态的结构框架；组员提供文案内容后，负责学术验证与注释补充</li><li>完成来源追溯链，区分史实与合理推演</li></ul></div>
+<div class="role-card"><h4>🎨 视觉主编</h4><ul><li>"古风 + 微信UI"双轨视觉风格设计</li><li>各展区配图规划（郢都城门/楚橘/烟雨湘江/暗调汨罗江）</li><li>展品设计方案撰写，确保7块展板视觉统一</li></ul></div>
+<div class="role-card"><h4>🔧 媒介主编</h4><ul><li>展板打印制作、上墙布展</li><li>互动区搭建（千年评论区便利贴区 + 笔）</li><li>展览期间观众引导 + 评论收集整理</li></ul></div>
+
+<hr class="section-break">
+
+<!-- ==================== 八、检索计划 ==================== -->
+<h2 class="section-title">八、检索计划</h2>
+
+<div class="search-item">
+  <div class="search-num">1</div>
+  <div class="search-content">
+    <strong>检索主题：</strong>屈原生平基本史实<br>
+    <strong>来源：</strong>《史记·屈原贾生列传》（司马迁）——核实出身、任职、被贬时间、投江事件<br>
+    <strong>关键词：</strong>"屈原" "三闾大夫" "汨罗" "左徒"<br>
+    <span class="badge badge-green">一手文献</span>
+  </div>
+</div>
+<div class="search-item">
+  <div class="search-num">2</div>
+  <div class="search-content">
+    <strong>检索主题：</strong>《离骚》《橘颂》《渔父》楚辞原文<br>
+    <strong>来源：</strong>《楚辞》（先秦）——核实展板引用的6处诗句原文准确性<br>
+    <strong>注意：</strong>"路漫漫其修远兮"出自《离骚》；"宁赴湘流……"出自《渔父》；"后皇嘉树"出自《橘颂》<br>
+    <span class="badge badge-green">一手文献</span>
+  </div>
+</div>
+<div class="search-item">
+  <div class="search-num">3</div>
+  <div class="search-content">
+    <strong>检索主题：</strong>"五月初五"屈原投江日期的史料来源<br>
+    <strong>来源：</strong>最早见于《续齐谐记》（南朝·吴均），非《史记》直接记载<br>
+    <strong>展板处理：</strong>标注"据传，农历五月初五"而非"史实确认"<br>
+    <span class="badge badge-yellow">需甄别</span>
+  </div>
+</div>
+<div class="search-item">
+  <div class="search-num">4</div>
+  <div class="search-content">
+    <strong>检索主题：</strong>评论区人物是否确为屈原同时代人<br>
+    <strong>来源：</strong>宋玉——屈原弟子见于《汉书·艺文志》；渔父——文学虚构人物；靳尚/子兰——见《史记》<br>
+    <strong>展板处理：</strong>渔父评论旁注明"文学虚构"；其他人物均有史书依据<br>
+    <span class="badge badge-yellow">需甄别</span>
+  </div>
+</div>
+<div class="search-item">
+  <div class="search-num">5</div>
+  <div class="search-content">
+    <strong>检索主题：</strong>端午节起源说法梳理<br>
+    <strong>来源：</strong>纪念屈原说（主流）/ 纪念伍子胥说 / 龙图腾崇拜说<br>
+    <strong>结论：</strong>展板可注明"最广为流传的说法是纪念屈原"，不排除其他说法<br>
+    <span class="badge badge-yellow">文化建构</span>
+  </div>
+</div>
+<div class="search-item">
+  <div class="search-num">6</div>
+  <div class="search-content">
+    <strong>检索主题：</strong>《橘颂》创作年代与背景<br>
+    <strong>来源：</strong>学界多认为为屈原早年得意时所作，但具体年代有争议<br>
+    <strong>展板处理：</strong>标注"壮年时期"而非具体年份<br>
+    <span class="badge badge-yellow">学界争议</span>
+  </div>
+</div>
+
+<h3 class="sub-title">拓展阅读清单</h3>
+<div class="info-box">
+  1. 《史记·屈原贾生列传》（司马迁）——最核心的传记文献<br>
+  2. 《楚辞》（屈原、宋玉等）——《离骚》《橘颂》《渔父》《哀郢》原文<br>
+  3. 《续齐谐记》（南朝·吴均）——端午习俗与屈原关联的早期记载<br>
+  4. 《汉书·艺文志》——宋玉为屈原弟子的出处<br>
+  5. 《中国历代文学作品选》（朱东润编）——楚辞白话注译<br>
+  6. 中国非物质文化遗产官网——端午节习俗的现代记录
+</div>
+
+<hr class="section-break">
+
+<!-- ==================== 九、策展标准 ==================== -->
+<h2 class="section-title">九、策展标准</h2>
+<table>
+  <thead><tr><th style="width:50px;text-align:center;">序号</th><th>标准</th><th>具体说明</th><th style="text-align:center;width:50px;">自评</th></tr></thead>
+  <tbody>
+    <tr><td class="td-center">1</td><td>史实准确性</td><td>所有引用诗句均核对原文；无法确认的信息（如"五月初五"）标注"据传"；区分史实与文学虚构（渔父）</td><td class="td-center"><span class="badge badge-green">✓</span></td></tr>
+    <tr><td class="td-center">2</td><td>创意与准确不冲突</td><td>朋友圈形式是创意框架，文案内容仍基于史实；仿评论注明来源；不凭空发明历史事件</td><td class="td-center"><span class="badge badge-green">✓</span></td></tr>
+    <tr><td class="td-center">3</td><td>情绪弧线完整</td><td>意气风发 → 鼎盛明志 → 低谷愤懑 → 漂泊求索 → 千古诀别 → 当代共鸣，情绪递进清晰</td><td class="td-center"><span class="badge badge-green">✓</span></td></tr>
+    <tr><td class="td-center">4</td><td>互动设计有效</td><td>千年评论区让观众动手参与，评论贴墙后形成展品的一部分；预设名人评论提供共鸣引导</td><td class="td-center"><span class="badge badge-green">✓</span></td></tr>
+    <tr><td class="td-center">5</td><td>当代化传播有效</td><td>Z世代观众能看懂界面逻辑，"刷完屈原一生"的体验感完整；不因创意而牺牲文化内涵</td><td class="td-center"><span class="badge badge-green">✓</span></td></tr>
+  </tbody>
+</table>
+
+<h3 class="sub-title">答辩后修订记录</h3>
+<table>
+  <colgroup><col style="width:100px"><col style="width:140px"><col><col style="width:80px;text-align:center;"></colgroup>
+  <thead><tr><th>修订时间</th><th>修订项目</th><th>具体内容</th><th>状态</th></tr></thead>
+  <tbody>
+    <tr><td class="td-center">答辩前</td><td>五月初五标注</td><td>原稿未注明"据传"；修改为"据传，农历五月初五"，标注来源《续齐谐记》</td><td class="td-center"><span class="badge badge-green">已修订</span></td></tr>
+    <tr><td class="td-center">答辩前</td><td>渔父身份说明</td><td>在渔父评论旁注明"文学虚构人物"</td><td class="td-center"><span class="badge badge-green">已修订</span></td></tr>
+    <tr><td class="td-center">答辩后</td><td>待填写</td><td>——</td><td class="td-center">——</td></tr>
+  </tbody>
+</table>
+
+<hr class="section-break">
+
+<!-- ==================== 十、展品设计方案 ==================== -->
+<h2 class="section-title">十、展品设计方案（精选2件详述）</h2>
+
+<h3 class="sub-title">展品03：「橘颂明志」动态展板（3区·鼎盛篇）</h3>
+<table>
+  <colgroup><col style="width:110px"><col></colgroup>
+  <tbody>
+    <tr><td class="td-label">展品名称</td><td>「橘颂明志」动态展板</td></tr>
+    <tr><td class="td-label">尺寸</td><td>A2（594×420mm），横版</td></tr>
+    <tr><td class="td-label">视觉构成</td><td>上半部分：金黄楚橘插画（暖黄色调）；下半部分：仿微信界面，含动态文案+评论区</td></tr>
+    <tr><td class="td-label">核心文案</td><td>"后皇嘉树，橘徕服兮。生于楚土，忠于楚乡。君子当如橘，独立不迁，横而不流。"</td></tr>
+    <tr><td class="td-label">话题标签</td><td>#橘颂明志 #楚辞风骨 #守正不阿</td></tr>
+    <tr><td class="td-label">评论设计</td><td>唐勒（好友·正面）/ 女媭（姐姐·担忧）/ 上官大夫（反派·酸评，红色标注），三种声调对比呈现</td></tr>
+    <tr><td class="td-label">展板注释</td><td>右下角注："《橘颂》为屈原早期代表作，托物言志，以橘自比"</td></tr>
+    <tr><td class="td-label">叙事价值</td><td>展示"守正不阿"人格；同时引出反派上官大夫，为第4区"被贬"做叙事铺垫</td></tr>
+  </tbody>
+</table>
+
+<h3 class="sub-title">展品06：「汨罗绝笔」暗调展板（6区·诀别篇）</h3>
+<table>
+  <colgroup><col style="width:110px"><col></colgroup>
+  <tbody>
+    <tr><td class="td-label">展品名称</td><td>「汨罗绝笔」暗调动态展板</td></tr>
+    <tr><td class="td-label">尺寸</td><td>A1（841×594mm），全场最大，视觉冲击力最强</td></tr>
+    <tr><td class="td-label">视觉构成</td><td>全黑底色（#141420），汨罗江暮色（深蓝-紫黑渐变）为背景图；文字白色/浅灰；"0点赞0评论"用线框留空，创造"无声"震撼</td></tr>
+    <tr><td class="td-label">核心文案</td><td>"国破家倾，故土难归。宁赴湘流，葬于江鱼之腹中。安能以皓皓之白，而蒙世俗之尘埃乎。"</td></tr>
+    <tr><td class="td-label">话题标签</td><td>#怀沙绝笔 #以身殉志 #千古忠魂（暗紫色，几乎融入背景）</td></tr>
+    <tr><td class="td-label">特殊设计</td><td>① "禁止点赞 禁止评论 不可回复"灰色小字<br>② 展板底部小注："公元前278年，秦破郢都。此后每年五月初五，后人以龙舟与粽子纪念。"</td></tr>
+    <tr><td class="td-label">叙事价值</td><td>全场情绪最高点；用"留白"与"无人应答"创造震撼；直接引出互动区的千年评论</td></tr>
+  </tbody>
+</table>
+
+<hr class="section-break">
+
+<!-- ==================== 十一、资料收集表 ==================== -->
+<h2 class="section-title">十一、资料收集表</h2>
+<table>
+  <thead><tr><th style="text-align:center;width:50px;">编号</th><th>资料内容</th><th>来源文献</th><th>文献类型</th><th style="width:130px;">可信度判断</th><th style="width:100px;">展板用途</th></tr></thead>
+  <tbody>
+    <tr><td class="td-center">1</td><td>屈原出身楚国贵族，官至"左徒""三闾大夫"</td><td>《史记·屈原贾生列传》</td><td>古典史传</td><td><span class="badge badge-green">高</span>司马迁最早系统记录</td><td>1区账号主页</td></tr>
+    <tr><td class="td-center">2</td><td>"路漫漫其修远兮，吾将上下而求索"</td><td>《离骚》（屈原）</td><td>一手文献</td><td><span class="badge badge-green">高</span>屈原原作，无争议</td><td>5区流放篇</td></tr>
+    <tr><td class="td-center">3</td><td>"宁赴湘流，葬于江鱼之腹中……"</td><td>《渔父》（屈原/存疑）</td><td>一手文献</td><td><span class="badge badge-green">高</span>引文准确；作者归属有争议</td><td>6区诀别篇</td></tr>
+    <tr><td class="td-center">4</td><td>"后皇嘉树，橘徕服兮"</td><td>《橘颂》（屈原）</td><td>一手文献</td><td><span class="badge badge-green">高</span>楚辞经典，无争议</td><td>3区鼎盛篇</td></tr>
+    <tr><td class="td-center">5</td><td>"众女嫉余之蛾眉兮，谣诼谓余以善淫"</td><td>《离骚》（屈原）</td><td>一手文献</td><td><span class="badge badge-green">高</span>屈原情绪真实宣泄</td><td>4区低谷篇</td></tr>
+    <tr><td class="td-center">6</td><td>屈原五月初五投汨罗江</td><td>《续齐谐记》（南朝·吴均）</td><td>后世记录</td><td><span class="badge badge-yellow">中</span>距屈原时代约800年；展板标注"据传"</td><td>6区诀别篇注释</td></tr>
+    <tr><td class="td-center">7</td><td>宋玉为屈原弟子</td><td>《汉书·艺文志》</td><td>古典史书</td><td><span class="badge badge-yellow">中</span>汉代记录，距约200年</td><td>2区少年篇评论</td></tr>
+    <tr><td class="td-center">8</td><td>靳尚（上官大夫）诬陷屈原</td><td>《史记·屈原贾生列传》</td><td>古典史传</td><td><span class="badge badge-green">高</span>司马迁明确记载</td><td>3区反派评论</td></tr>
+    <tr><td class="td-center">9</td><td>子兰劝楚顷襄王流放屈原</td><td>《史记·屈原贾生列传》</td><td>古典史传</td><td><span class="badge badge-green">高</span>史书明确</td><td>5区流放篇反派</td></tr>
+    <tr><td class="td-center">10</td><td>司马迁/李白/苏轼对屈原的评价</td><td>《史记》/《李太白集》/《苏轼文集》</td><td>后世文学</td><td><span class="badge badge-green">高</span>均有明确原文可查</td><td>互动区千年评论</td></tr>
+  </tbody>
+</table>
+
+<hr class="section-break">
+
+<!-- ==================== 十二、来源追溯链 ==================== -->
+<h2 class="section-title">十二、来源追溯链</h2>
+<h3 class="sub-title">示例：展品06「汨罗绝笔」文案"宁赴湘流……"的来源追溯</h3>
+
+<div class="chain-step">
+  <div class="chain-step-num">1</div>
+  <div class="chain-step-content">
+    <strong>展板呈现的内容：</strong>"宁赴湘流，葬于江鱼之腹中。安能以皓皓之白，而蒙世俗之尘埃乎。"<br>
+    <strong>初步判断：</strong>文学感极强的诗句，需要确认是否为屈原原文还是后人总结。
+  </div>
+</div>
+<div class="chain-step">
+  <div class="chain-step-num">2</div>
+  <div class="chain-step-content">
+    <strong>第一步检索：</strong>搜索"宁赴湘流" + "屈原" → 找到出自《渔父》篇。<br>
+    <strong>发现问题：</strong>《渔父》中这句话是屈原回答渔父的——渔父本身是文学虚构人物。
+  </div>
+</div>
+<div class="chain-step">
+  <div class="chain-step-num">3</div>
+  <div class="chain-step-content">
+    <strong>文献核实：</strong>查《楚辞》原文 → 确认原文为"宁赴湘流，葬于江鱼之腹中。安能以皓皓之白，而蒙世俗之尘埃乎！"，与展板文案完全一致。<br>
+    <strong>结论：</strong>引文准确，无误。
+  </div>
+</div>
+<div class="chain-step">
+  <div class="chain-step-num">4</div>
+  <div class="chain-step-content">
+    <strong>深入追问：</strong>《渔父》是否确为屈原亲作？<br>
+    <strong>发现：</strong>学界有争议，部分学者认为《渔父》非屈原亲作，而是楚辞编集者的拟作。<br>
+    <strong>展板处理：</strong>文案旁注明"引自《渔父》（传为屈原作）"，诚实标注争议。
+  </div>
+</div>
+<div class="chain-step">
+  <div class="chain-step-num">5</div>
+  <div class="chain-step-content">
+    <strong>最终结论：</strong>文案引文准确，已注明来源及争议，不会误导观众。<br>
+    <strong>可信度评级：</strong><span class="badge badge-green">高（引文无误）</span> + <span class="badge badge-yellow">作者归属有争议，已诚实标注</span>
+  </div>
+</div>
+
+<hr class="section-break">
+
+<!-- ==================== 十三、布展方案 ==================== -->
+<h2 class="section-title">十三、布展方案</h2>
+<table>
+  <colgroup><col style="width:110px"><col></colgroup>
+  <tbody>
+    <tr><td class="td-label">场地</td><td>走廊墙面，总长约8米（7块A2/A1主展板 + 3块可选小展贴 + 互动便利贴区），参观者站通道内观看</td></tr>
+    <tr><td class="td-label">色彩方案</td><td>1区蓝白（主页风）→ 2区暖绿（少年意气）→ 3区暖黄（如橘成熟）→ 4区灰蓝（沉郁下行）→ 5区深蓝冷调（漂泊孤寂）→ 6区全黑白字（诀别震撼）→ 互动区暖绿复明（生命回响）</td></tr>
+    <tr><td class="td-label">高度分区</td><td>展板顶端距地面约170cm，底端约90cm，视觉中心在130cm（成年人视线高度），下方留出走动空间</td></tr>
+    <tr><td class="td-label">字体规范</td><td>标题：楷体（仿古风）；正文：黑体（仿App字体）；诗句：宋体（区别于日常评论）；反派评论：红色</td></tr>
+    <tr><td class="td-label">互动区</td><td>千年评论区展板预留A3大小的便利贴区，旁边放便利贴和笔；每天闭展后整理收集</td></tr>
+    <tr><td class="td-label">特殊处理</td><td>6区"汨罗绝笔"用黑色背景纸衬底，与周围墙面明显区分；两侧留15cm空白加强孤立感</td></tr>
+    <tr><td class="td-label">引导设计</td><td>入口："→ 从这里开始刷屈原的朋友圈"；出口互动区："📝 给他留条评论"</td></tr>
+  </tbody>
+</table>
+
+<hr class="section-break">
+
+<!-- ==================== 十四、答辩稿 ==================== -->
+<h2 class="section-title">十四、答辩稿（约10分钟）</h2>
+
+<div class="speech-block">
+  <h4>【开场 · 30秒】</h4>
+  大家好。我们的展览叫"屈原有朋友圈"。一个很简单的问题推动了我们的策展：如果屈原活在今天，他的朋友圈会发什么？
+</div>
+
+<div class="speech-block">
+  <h4>【一、做什么 —— 展览内容介绍 · 约2分钟】</h4>
+  我们用7块展板，模拟了屈原的朋友圈时间线。从20岁意气风发入郢都，到壮年作《橘颂》以橘自比，到初次被贬发泄"举世皆浊我独清"，到长期流放途中"路漫漫其修远兮"，再到公元前278年的最后一条动态——0点赞，0评论。最后是一块互动展板，预设了司马迁、李白、苏轼、文天祥的评论，留出空白，邀请大家写下自己想对屈原说的话。<br><br>
+  我们希望把"看展"变成"刷完屈原一生朋友圈"——不是查阅资料，而是真的能感受他的情绪起伏。
+</div>
+
+<div class="speech-block">
+  <h4>【二、怎么做 —— 三个关键决策 · 约3分钟】</h4>
+  <strong>决策一：为什么选"朋友圈"这个形式？</strong><br>
+  传统的屈原展览很容易让人觉得"离我很远"。但朋友圈是我们每天在用的东西。当我们把《离骚》里的句子，变成一条附带定位"汉北·流放途中"的朋友圈动态，历史的距离感瞬间消失了。这是我们选这个形式的核心理由。<br><br>
+  <strong>决策二：为什么诀别篇是0条评论？</strong><br>
+  我们花了很多时间讨论这个设计。一开始想加历史人物的哀悼评论，后来决定：留白。因为屈原投江的时候，郢都刚被攻破，没有人知道他消失了。那种真实的"无人应答"，比任何评论都更有力量。<br><br>
+  <strong>决策三：如何处理史实与创意的矛盾？</strong><br>
+  我们做了一件事：在展板旁边注明"哪些是史实，哪些是合理推演"。比如渔父是文学虚构人物，我们注明了。五月初五的来源是南朝《续齐谐记》而非《史记》，我们也注明了。我们不想让观众在创意里被误导。
+</div>
+
+<div class="speech-block">
+  <h4>【三、学到什么 —— 反思 · 约2分钟】</h4>
+  这次策展，我们学到了两件事：<br><br>
+  第一，"形式本身是内容"。朋友圈的点赞数、评论条数、定位信息，每个细节都在讲故事。6区的0点赞，比任何悲壮的文字都更震撼。<br><br>
+  第二，"创意不是理由，准确是底线"。我们最开始担心把渔父写成屈原"好友"会误导观众。后来意识到，只要注明"文学虚构"几个字，观众的理解反而更深——他们知道这是2300年前的一次虚构对话，却仍然真实地存在于《渔父》那篇文章里。<br><br>
+  谢谢大家。欢迎去互动区给屈原留一条评论。
+</div>
+
+<hr class="section-break">
+
+<!-- ==================== 十五、答辩追问示例 ==================== -->
+<h2 class="section-title">十五、答辩追问示例</h2>
+
+<div class="qa-block">
+  <div class="qa-q">A类追问（准确性）：渔父是真实存在的人吗？把他写成屈原的"好友"，有没有误导观众？</div>
+  <div class="qa-good">✅ 好回答：渔父是《渔父》篇里的文学人物，我们明确注明了"文学虚构，并非确有其人"。这样观众能看到创意设计，同时知道这是文学虚构而非历史事实。</div>
+  <div class="qa-bad">❌ 差回答：渔父可能真实存在吧，不确定。（未核实，逃避）</div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q">B类追问（逻辑性）：屈原投江是五月初五吗？这个说法从哪来的？</div>
+  <div class="qa-good">✅ 好回答：最早记录"五月初五"投江的是南朝吴均《续齐谐记》，不是《史记》。司马迁只写了屈原投江，没有提具体日期。我们在展板上标注了"据传，农历五月初五"。</div>
+  <div class="qa-bad">❌ 差回答：《史记》上写了五月初五。（错误，《史记》无此记载）</div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q">C类追问（创意价值）：朋友圈这个形式，会不会太娱乐化，反而消费了屈原？</div>
+  <div class="qa-good">✅ 好回答：我们也讨论过。标准是：形式可以新，内容不能娱乐化。引用的诗句和史实都来自原文和史书，没有虚构历史。诀别篇0评论的留白也是为了保持庄重感。让观众真正停下来读，比让他们"保持距离地敬畏"更有价值。</div>
+  <div class="qa-bad">❌ 差回答：不会，朋友圈就是为了让年轻人看。（没回应"娱乐化"核心质疑）</div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q">D类追问（反思）：如果重做，你们会改什么？</div>
+  <div class="qa-good">✅ 好回答：橘颂那块展板，上官大夫的"酸评"写得稍像现代吐槽，和其他展板气韵稍有不协调。我们会改成更接近文言语境的句子，保持"朋友圈"形式感的同时不让观众跳戏。</div>
+  <div class="qa-bad">❌ 差回答：没什么要改的，我们做得挺好的。（缺乏反思）</div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q">M类元认知追问：你们觉得展览成功地让屈原"活了"吗？怎么判断？</div>
+  <div class="qa-good">✅ 好回答：我们的判断标准是互动区的留言质量。如果有人写"我也有过不被理解的时候"或者"你的坚持是对的"，那说明屈原真的"活"了。展览期间收集评论，是我们检验自己的方式。</div>
+  <div class="qa-bad">❌ 差回答：应该成功了吧，大家看得挺认真的。（主观印象，没标准）</div>
+</div>
+
+<div class="qa-block">
+  <div class="qa-q">附加追问：展览里哪一个细节你们最满意？</div>
+  <div class="qa-good">✅ 好回答：诀别篇的0评论留白。我们在这个细节上花了最长时间讨论。最后决定不加任何哀悼评论，就是一个空评论框，旁边注一句："这条动态发出时，没有人来得及评论。"这是我们觉得整场展览里最有力量的一句话。</div>
+</div>
+
+<hr class="section-break">
+
+<div class="footer-note">
+  《屈原有朋友圈 —— 2300年前的社交达人日常》策展方案 · 终版<br>
+  文化步道策展大赛 · 参赛作品 &nbsp;|&nbsp; 文案创意：组员 &nbsp;|&nbsp; 方案完善：全组协作 &nbsp;|&nbsp; 2026年
+</div>
+
+</div><!-- end .page -->
+</body>
+</html>

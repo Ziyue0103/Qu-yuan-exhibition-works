@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>屈原的朋友圈 | 端午节主题活动</title>
+<style>
+:root {
+  --bg: #ededed;
+  --card-bg: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666;
+  --text-muted: #999;
+  --link: #576b95;
+  --divider: #e5e5e5;
+  --tag-bg: #f0f7ff;
+  --tag-text: #3a6ea5;
+  --liked: #e74c3c;
+  --post-dark-bg: #2c1a12;
+  --post-dark-text: #f0e6d3;
+  --post-gray-bg: #f5f0e8;
+  --avatar-size: 42px;
+  --avatar-large: 72px;
+  --phone-width: 428px;
+  --radius: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+/* Phone Frame */
+.phone-frame {
+  width: var(--phone-width);
+  max-width: 100%;
+  background: var(--bg);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 2px #333;
+  position: relative;
+}
+
+/* Header Bar */
+.header-bar {
+  background: #2c2c2c;
+  color: #fff;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.header-bar .back { font-size: 22px; cursor: pointer; opacity: 0.8; }
+.header-bar .title { flex: 1; text-align: center; }
+.header-bar .camera { font-size: 20px; cursor: pointer; opacity: 0.8; }
+
+/* Cover Photo */
+.cover-photo {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(180deg, #4a3728 0%, #6b5c4b 30%, #8b7355 50%, #a09070 70%, #c4b89e 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 60%, rgba(255,255,255,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 30%, rgba(255,255,255,0.08) 0%, transparent 40%),
+    radial-gradient(circle at 60% 70%, rgba(180,160,120,0.3) 0%, transparent 40%);
+}
+
+.cover-mountains {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 80px;
+}
+
+.mountain { position: absolute; bottom: 0; border-radius: 50% 50% 0 0; }
+.m1 { left: -5%; width: 40%; height: 80px; background: rgba(60,50,40,0.5); }
+.m2 { left: 15%; width: 35%; height: 60px; background: rgba(80,65,50,0.45); }
+.m3 { left: 35%; width: 45%; height: 70px; background: rgba(70,55,40,0.4); }
+.m4 { left: 55%; width: 35%; height: 55px; background: rgba(85,70,55,0.35); }
+.m5 { left: 70%; width: 40%; height: 65px; background: rgba(65,50,40,0.4); }
+
+.cover-junk {
+  position: absolute;
+  bottom: 2px;
+  left: 15%;
+  width: 35px;
+  height: 18px;
+  background: rgba(40,30,20,0.6);
+  clip-path: polygon(0 100%, 20% 0, 35% 0, 55% 100%);
+  animation: junk-float 4s ease-in-out infinite;
+}
+
+.cover-junk2 {
+  position: absolute;
+  bottom: 3px;
+  left: 55%;
+  width: 28px;
+  height: 15px;
+  background: rgba(50,35,25,0.55);
+  clip-path: polygon(0 100%, 25% 0, 40% 0, 60% 100%);
+  animation: junk-float 3.5s ease-in-out 1s infinite;
+}
+
+@keyframes junk-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.cover-text {
+  position: relative;
+  z-index: 1;
+  color: rgba(255,255,255,0.85);
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 38px;
+  letter-spacing: 12px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+/* Profile Section */
+.profile-section {
+  background: var(--card-bg);
+  padding: 16px 16px 12px;
+  position: relative;
+  border-bottom: 1px solid var(--divider);
+}
+
+.profile-avatar-wrap {
+  position: absolute;
+  top: -36px;
+  right: 16px;
+  width: var(--avatar-large);
+  height: var(--avatar-large);
+  border-radius: 18px;
+  border: 3px solid #fff;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  background: linear-gradient(135deg, #c8a46e, #8b6914);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+.profile-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.profile-wechat-id {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.profile-bio {
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.profile-bio .highlight {
+  color: #c8982a;
+  font-weight: 600;
+}
+
+.profile-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.profile-tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+}
+
+.profile-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.profile-btn {
+  flex: 1;
+  padding: 7px 0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.profile-btn.primary {
+  background: #07c160;
+  color: #fff;
+}
+
+.profile-btn.secondary {
+  background: #f2f2f2;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+/* Timeline Divider */
+.timeline-divider {
+  padding: 20px 16px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  position: relative;
+}
+
+.timeline-divider::before,
+.timeline-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 35%;
+  height: 1px;
+  background: #ddd;
+}
+
+.timeline-divider::before { left: 3%; }
+.timeline-divider::after { right: 3%; }
+
+.timeline-divider span {
+  background: var(--bg);
+  padding: 0 12px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Post Card */
+.post {
+  background: var(--card-bg);
+  margin: 0 0 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.post.dark {
+  background: var(--post-dark-bg);
+  color: var(--post-dark-text);
+  border-bottom-color: rgba(255,255,255,0.08);
+}
+
+.post.dark .post-user-name { color: #e8d5b0; }
+.post.dark .post-time { color: rgba(240,230,210,0.5); }
+.post.dark .post-text { color: var(--post-dark-text); }
+.post.dark .post-footer { color: rgba(240,230,210,0.5); }
+.post.dark .post-location { color: rgba(240,230,210,0.4); }
+
+.post.dark-final {
+  background: linear-gradient(180deg, #3a1e12 0%, #1a0a04 100%);
+  color: var(--post-dark-text);
+  border-bottom-color: rgba(255,255,255,0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.post.dark-final::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 80%, rgba(180,100,50,0.12), transparent 60%);
+  animation: final-glow 3s ease-in-out infinite;
+}
+
+@keyframes final-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.post.dark-final .post-user-name { color: #f0d9a0; }
+.post.dark-final .post-time { color: rgba(220,200,160,0.5); }
+.post.dark-final .post-text { color: #f5ecd7; }
+.post.dark-final .post-footer { color: rgba(220,200,160,0.5); }
+
+.post-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.post-avatar {
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #fff;
+  font-weight: bold;
+}
+
+.post-av-yuan { background: linear-gradient(135deg, #4a2a10, #2c1a08); overflow: hidden; padding: 0; }
+.post-av-yuan svg { width: 100%; height: 100%; display: block; }
+.post-av-song { background: linear-gradient(135deg, #7ab8e0, #4a90c4); }
+.post-av-fisher { background: linear-gradient(135deg, #689f63, #3d6b3d); }
+.post-av-shang { background: linear-gradient(135deg, #b84c4c, #7a2e2e); }
+.post-av-lan { background: linear-gradient(135deg, #8b5cf6, #5a3d9a); }
+.post-av-king { background: linear-gradient(135deg, #f0a050, #c07020); }
+.post-av-people { background: linear-gradient(135deg, #88aabb, #557788); }
+.post-av-qin { background: linear-gradient(135deg, #333, #111); }
+
+.post-user-info { margin-left: 10px; flex: 1; }
+.post-user-name { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+.post-time { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+.post-text {
+  font-size: 15px;
+  color: var(--text-primary);
+  line-height: 1.75;
+  margin-bottom: 10px;
+}
+
+.post-text .verse {
+  display: block;
+  margin: 8px 0;
+  padding-left: 12px;
+  border-left: 3px solid #c8a46e;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 16px;
+  color: #8b6914;
+  line-height: 2;
+}
+
+.post.dark .post-text .verse {
+  border-left-color: #d4a854;
+  color: #e8d5b0;
+}
+
+.post.dark-final .post-text .verse {
+  border-left-color: #f0d090;
+  color: #f0d9a0;
+}
+
+.post-images {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.post-img {
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #fff;
+}
+
+.post-img.single { width: 100%; height: 180px; }
+.post-img.double { flex: 1; min-width: 140px; height: 140px; }
+.post-img.triple { width: calc(33.33% - 3px); height: 120px; }
+
+.post-img-scroll {
+  background: linear-gradient(135deg, #c8b69a, #a89070);
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 28px;
+  letter-spacing: 4px;
+}
+
+.post-img-river {
+  background: linear-gradient(180deg, #87ceeb 0%, #b0c4de 40%, #8b7355 70%, #5c4a3a 100%);
+  position: relative;
+}
+
+.post-img-river::after {
+  content: "";
+  position: absolute;
+  bottom: 15%;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  animation: river-shimmer 2s ease-in-out infinite;
+}
+
+@keyframes river-shimmer {
+  0%, 100% { transform: scaleX(0.8); opacity: 0.3; }
+  50% { transform: scaleX(1); opacity: 0.6; }
+}
+
+.post-img-court {
+  background: linear-gradient(180deg, #f5e6d3 0%, #e8d5c4 40%, #d4a574 70%, #8b6914 100%);
+  font-size: 32px;
+}
+
+.post-img-shore {
+  background: linear-gradient(180deg, #4a6741 0%, #2d4a28 60%, #1a3020 100%);
+}
+
+/* Post Footer */
+.post-footer {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.post-location {
+  font-size: 12px;
+  color: var(--link);
+}
+
+/* Reactions */
+.reactions {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--divider);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.post.dark .reactions { border-top-color: rgba(255,255,255,0.08); }
+.post.dark-final .reactions { border-top-color: rgba(255,255,255,0.06); }
+
+.reactions .heart {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.reactions.liked .heart {
+  animation: heartPop 0.4s ease;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.3); }
+  60% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+.reaction-avatars {
+  display: flex;
+  margin-left: 8px;
+}
+
+.reaction-avatars span {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  font-size: 10px;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  margin-right: -6px;
+  border: 1.5px solid #fff;
+}
+
+/* Comments Section */
+.comments {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: #f7f7f7;
+  border-radius: 6px;
+}
+
+.post.dark .comments { background: rgba(255,255,255,0.06); }
+.post.dark-final .comments { background: rgba(255,255,255,0.04); }
+
+.comment {
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 4px 0;
+}
+
+.comment + .comment {
+  border-top: 1px solid rgba(0,0,0,0.05);
+  padding-top: 6px;
+  margin-top: 4px;
+}
+
+.post.dark .comment + .comment,
+.post.dark-final .comment + .comment {
+  border-top-color: rgba(255,255,255,0.06);
+}
+
+.comment-name {
+  color: var(--link);
+  font-weight: 600;
+}
+
+.post.dark .comment-name { color: #7eb8da; }
+.post.dark-final .comment-name { color: #8ec8ea; }
+
+.comment-text { color: var(--text-primary); }
+.post.dark .comment-text { color: var(--post-dark-text); }
+.post.dark-final .comment-text { color: #f5ecd7; }
+
+.comment-reply {
+  margin-left: 8px;
+  padding-left: 8px;
+  border-left: 2px solid #ddd;
+}
+
+.post.dark .comment-reply { border-left-color: rgba(255,255,255,0.15); }
+
+/* Memorial Section */
+.memorial-section {
+  background: linear-gradient(180deg, #faf6ef 0%, #f0e8d5 100%);
+  margin: 12px 0 0;
+  padding: 24px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.memorial-section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #c8a46e, #d4a854, #c8a46e);
+}
+
+.memorial-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.memorial-title {
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #5c3a1a;
+  margin-bottom: 8px;
+  letter-spacing: 4px;
+}
+
+.memorial-subtitle {
+  font-size: 13px;
+  color: #997a50;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.memorial-story {
+  font-size: 14px;
+  color: #4a3020;
+  line-height: 1.8;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.memorial-divider {
+  width: 40px;
+  height: 2px;
+  background: #c8a46e;
+  margin: 16px auto;
+  border-radius: 1px;
+}
+
+.memorial-traditions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.tradition-item {
+  text-align: center;
+  font-size: 12px;
+  color: #6b4a2a;
+}
+
+.tradition-item .t-icon {
+  display: block;
+  font-size: 36px;
+  margin-bottom: 4px;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0 12px;
+  background: #f7f7f7;
+  border-top: 1px solid #ddd;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-item.active { color: #07c160; }
+.nav-item .n-icon { font-size: 22px; }
+
+/* Page Footer */
+.page-footer {
+  text-align: center;
+  padding: 20px 16px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 1px;
+}
+
+/* Interactive */
+.post[data-liked] .reactions .heart { fill: var(--liked); }
+.post:not([data-liked]) .reactions .heart { fill: #ccc; }
+
+/* Clickable image hint */
+.post-img.clickable {
+  cursor: pointer;
+  position: relative;
+  transition: filter 0.2s, transform 0.2s;
+}
+.post-img.clickable:hover {
+  filter: brightness(1.08);
+  transform: scale(1.01);
+}
+.post-img.clickable::after {
+  content: "👆 点击查看";
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  font-size: 11px;
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 12px;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+/* Modal Overlay */
+.scroll-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.72);
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  backdrop-filter: blur(4px);
+}
+.scroll-modal.open {
+  display: flex;
+  animation: modal-fade-in 0.3s ease;
+}
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Scroll Container */
+.scroll-container {
+  position: relative;
+  max-width: 400px;
+  width: 100%;
+  animation: scroll-pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes scroll-pop-in {
+  from { transform: scale(0.8) translateY(30px); opacity: 0; }
+  to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* The scroll top/bottom roller */
+.scroll-roller {
+  width: 100%;
+  height: 22px;
+  background: linear-gradient(90deg, #6b3a1a 0%, #c8a46e 20%, #e8d5a0 50%, #c8a46e 80%, #6b3a1a 100%);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+  position: relative;
+  z-index: 2;
+}
+.scroll-roller::before, .scroll-roller::after {
+  content: "";
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #c8a46e, #6b3a1a);
+  border: 2px solid #4a2a0a;
+}
+.scroll-roller::before { left: 10px; }
+.scroll-roller::after  { right: 10px; }
+
+/* Scroll body */
+.scroll-body {
+  background: linear-gradient(180deg, #fdf6e3 0%, #faf0d0 100%);
+  padding: 28px 26px 24px;
+  margin: -4px 8px;
+  position: relative;
+  z-index: 1;
+  border-left: 6px solid #c8a46e;
+  border-right: 6px solid #c8a46e;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.15), -2px 0 8px rgba(0,0,0,0.15);
+  max-height: 72vh;
+  overflow-y: auto;
+}
+.scroll-body::-webkit-scrollbar { width: 4px; }
+.scroll-body::-webkit-scrollbar-thumb { background: #c8a46e; border-radius: 2px; }
+
+/* Scroll content */
+.scroll-title {
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #4a2a0a;
+  text-align: center;
+  letter-spacing: 6px;
+  margin-bottom: 6px;
+}
+.scroll-subtitle {
+  font-size: 12px;
+  color: #997a50;
+  text-align: center;
+  margin-bottom: 18px;
+  letter-spacing: 2px;
+}
+.scroll-divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c8a46e, transparent);
+  margin: 0 auto 18px;
+}
+
+/* Xianling content */
+.xianling-section {
+  margin-bottom: 16px;
+}
+.xianling-heading {
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #5c2a10;
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px dashed #c8a46e;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.xianling-text {
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 14px;
+  color: #3a2010;
+  line-height: 2;
+  letter-spacing: 1px;
+  padding-left: 8px;
+}
+.xianling-text .item {
+  display: block;
+  padding: 3px 0;
+  padding-left: 16px;
+  text-indent: -16px;
+}
+.xianling-note {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: rgba(200,164,110,0.12);
+  border-left: 3px solid #c8a46e;
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  color: #6b4a2a;
+  line-height: 1.8;
+  font-style: italic;
+}
+
+/* Lisao content */
+.lisao-verse {
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+  font-size: 16px;
+  color: #2a1a08;
+  line-height: 2.2;
+  text-align: center;
+  letter-spacing: 2px;
+}
+.lisao-verse .couplet {
+  display: block;
+  padding: 2px 0;
+}
+.lisao-verse .couplet-break {
+  display: block;
+  height: 10px;
+}
+.lisao-annotation {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: rgba(200,164,110,0.1);
+  border-radius: 6px;
+  font-size: 12px;
+  color: #7a5a30;
+  line-height: 1.8;
+}
+.lisao-annotation p { margin-bottom: 6px; }
+.lisao-annotation p:last-child { margin-bottom: 0; }
+
+/* Close button */
+.scroll-close {
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  width: 32px;
+  height: 32px;
+  background: #5c2a10;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  z-index: 10;
+  transition: background 0.2s;
+}
+.scroll-close:hover { background: #8b4020; }
+
+/* Seal stamp decoration */
+.scroll-seal {
+  text-align: right;
+  margin-top: 16px;
+  font-family: "STKaiti", "KaiTi", "楷体", serif;
+}
+.scroll-seal span {
+  display: inline-block;
+  border: 2px solid #b84c4c;
+  color: #b84c4c;
+  font-size: 12px;
+  padding: 4px 8px;
+  letter-spacing: 2px;
+  transform: rotate(2deg);
+  opacity: 0.7;
+}
+
+@media (max-width: 460px) {
+  .phone-frame { border-radius: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+
+  <!-- Header Bar -->
+  <div class="header-bar">
+    <span class="back">←</span>
+    <span class="title">朋友圈</span>
+    <span class="camera">📷</span>
+  </div>
+
+  <!-- Cover Photo -->
+  <div class="cover-photo">
+    <div class="cover-text">离骚</div>
+    <div class="cover-mountains">
+      <div class="mountain m1"></div>
+      <div class="mountain m2"></div>
+      <div class="mountain m3"></div>
+      <div class="mountain m4"></div>
+      <div class="mountain m5"></div>
+    </div>
+    <div class="cover-junk"></div>
+    <div class="cover-junk2"></div>
+  </div>
+
+  <!-- Profile Section -->
+  <div class="profile-section">
+    <div class="profile-avatar-wrap" style="background:#2c1a08;overflow:hidden;padding:0;">
+      <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" width="72" height="72">
+        <!-- 背景 -->
+        <rect width="72" height="72" fill="url(#bgGrad72)"/>
+        <defs>
+          <radialGradient id="bgGrad72" cx="50%" cy="60%" r="60%">
+            <stop offset="0%" stop-color="#3d2208"/>
+            <stop offset="100%" stop-color="#1a0e04"/>
+          </radialGradient>
+        </defs>
+        <!-- 身体/楚服 -->
+        <path d="M20 72 Q22 54 36 50 Q50 54 52 72 Z" fill="#1a4a2a"/>
+        <path d="M24 72 Q26 58 36 55 Q46 58 48 72 Z" fill="#2a6a3a"/>
+        <!-- 衣领交叉（楚服右衽）-->
+        <path d="M36 55 L30 72 L36 68 Z" fill="#1a4a2a"/>
+        <path d="M36 55 L42 72 L36 68 Z" fill="#0f3020"/>
+        <!-- 颈部 -->
+        <rect x="32" y="44" width="8" height="8" rx="3" fill="#c8956a"/>
+        <!-- 脸部 -->
+        <ellipse cx="36" cy="36" rx="14" ry="16" fill="#c8956a"/>
+        <!-- 耳朵 -->
+        <ellipse cx="22" cy="36" rx="3" ry="4" fill="#b8855a"/>
+        <ellipse cx="50" cy="36" rx="3" ry="4" fill="#b8855a"/>
+        <!-- 眼睛（细长、略上翘，有神） -->
+        <path d="M27 33 Q30 31 33 33" stroke="#2a1a08" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M39 33 Q42 31 45 33" stroke="#2a1a08" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="30" cy="33.5" rx="1.8" ry="1.8" fill="#1a0e04"/>
+        <ellipse cx="42" cy="33.5" rx="1.8" ry="1.8" fill="#1a0e04"/>
+        <!-- 眼神高光 -->
+        <circle cx="31" cy="33" r="0.5" fill="white"/>
+        <circle cx="43" cy="33" r="0.5" fill="white"/>
+        <!-- 眉毛（剑眉）-->
+        <path d="M26 30 Q30 28 34 29.5" stroke="#3a2010" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M38 29.5 Q42 28 46 30" stroke="#3a2010" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- 鼻子 -->
+        <path d="M34.5 36 Q36 38 37.5 36" stroke="#a07050" stroke-width="1" fill="none"/>
+        <!-- 嘴巴（抿嘴，微带忧伤）-->
+        <path d="M32 41 Q36 43 40 41" stroke="#8b5040" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- 胡须（短须，楚国贵族风）-->
+        <path d="M30 43 Q28 46 27 48" stroke="#3a2010" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <path d="M36 44 Q36 47 36 49" stroke="#3a2010" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <path d="M42 43 Q44 46 45 48" stroke="#3a2010" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.7"/>
+        <!-- 高冠（切云冠/楚冠）-->
+        <rect x="24" y="14" width="24" height="18" rx="2" fill="#1a3a20"/>
+        <rect x="26" y="12" width="20" height="4" rx="1" fill="#0f2a18"/>
+        <rect x="22" y="20" width="28" height="3" rx="1" fill="#0f2a18"/>
+        <!-- 冠上的凤鸟纹装饰 -->
+        <path d="M33 15 Q36 12 39 15 Q38 17 36 17 Q34 17 33 15Z" fill="#c8a030" opacity="0.8"/>
+        <path d="M36 11 L37 14 L36 14 L35 14 Z" fill="#c8a030" opacity="0.8"/>
+        <!-- 冠顶金饰 -->
+        <rect x="34" y="9" width="4" height="3" rx="1" fill="#d4a030"/>
+        <!-- 发髻 -->
+        <ellipse cx="36" cy="20" rx="10" ry="8" fill="#2a1a08"/>
+        <!-- 缨带（冠带）-->
+        <path d="M22 22 Q18 28 20 35" stroke="#8b6030" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M50 22 Q54 28 52 35" stroke="#8b6030" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <!-- 佩兰（腰间香草，屈原标志）-->
+        <path d="M18 58 Q14 54 16 50 Q20 55 22 58Z" fill="#3a8a30" opacity="0.8"/>
+        <path d="M16 50 Q13 46 15 43 Q19 48 18 52Z" fill="#4a9a40" opacity="0.7"/>
+        <!-- 佩玉 -->
+        <ellipse cx="54" cy="60" rx="4" ry="6" fill="none" stroke="#c8e0c0" stroke-width="1.5" opacity="0.6"/>
+        <line x1="54" y1="54" x2="54" y2="50" stroke="#c8e0c0" stroke-width="1" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="profile-name">屈原</div>
+    <div class="profile-wechat-id">微信号：quyuan_chuci</div>
+    <div class="profile-bio">
+      楚之同姓，<span class="highlight">屈瑕之后</span>。博闻强志，明于治乱，娴于辞令。入则与王图议国事，出则接遇宾客。路漫漫其修远兮，<span class="highlight">吾将上下而求索</span>。
+    </div>
+    <div class="profile-tags">
+      <span class="profile-tag">楚国·丹阳</span>
+      <span class="profile-tag">左徒·三闾大夫</span>
+      <span class="profile-tag">辞赋之祖</span>
+      <span class="profile-tag">香草美人</span>
+    </div>
+    <div class="profile-actions">
+      <div class="profile-btn primary">+ 添加好友</div>
+      <div class="profile-btn secondary">发消息</div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline-divider"><span>▼ 朋友动态</span></div>
+
+  <!-- ========== 第1条：初仕左徒 ========== -->
+  <div class="post" data-liked>
+    <div class="post-header">
+      <div class="post-avatar post-av-yuan"><svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg42" cx="50%" cy="60%" r="60%"><stop offset="0%" stop-color="#3d2208"/><stop offset="100%" stop-color="#1a0e04"/></radialGradient></defs><rect width="42" height="42" fill="url(#bg42)"/><path d="M11 42 Q13 31 21 28 Q29 31 31 42Z" fill="#1a4a2a"/><path d="M14 42 Q15 33 21 31 Q27 33 28 42Z" fill="#2a6a3a"/><rect x="18.5" y="25" width="5" height="5" rx="2" fill="#c8956a"/><ellipse cx="21" cy="19" rx="9" ry="10" fill="#c8956a"/><ellipse cx="12" cy="19" rx="2" ry="3" fill="#b8855a"/><ellipse cx="30" cy="19" rx="2" ry="3" fill="#b8855a"/><path d="M15 17.5 Q17.5 16.5 19.5 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M22.5 17.5 Q24.5 16.5 27 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="17.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><ellipse cx="24.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><circle cx="18" cy="17.5" r="0.4" fill="white"/><circle cx="25" cy="17.5" r="0.4" fill="white"/><path d="M14.5 15.5 Q17.5 14.5 20 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M22 15.5 Q24.5 14.5 27.5 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M19.5 24 Q21 25.5 22.5 24" stroke="#8b5040" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M17.5 25 Q16 27 16 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M24.5 25 Q26 27 26 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><rect x="13" y="7" width="16" height="12" rx="1.5" fill="#1a3a20"/><rect x="14.5" y="6" width="13" height="3" rx="1" fill="#0f2a18"/><rect x="11.5" y="11" width="19" height="2.5" rx="1" fill="#0f2a18"/><path d="M19 8 Q21 6 23 8 Q22.5 9.5 21 9.5 Q19.5 9.5 19 8Z" fill="#c8a030" opacity="0.8"/><rect x="20" y="4" width="2" height="3" rx="0.8" fill="#d4a030"/><ellipse cx="21" cy="11" rx="6.5" ry="5.5" fill="#2a1a08"/><path d="M13 12 Q10.5 16 11.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M29 12 Q31.5 16 30.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="post-user-info">
+        <div class="post-user-name">屈原</div>
+        <div class="post-time">公元前320年 · 楚怀王年间</div>
+      </div>
+    </div>
+    <div class="post-text">
+      蒙怀王信任，今日正式受命为左徒。<br><br>
+      入则与王图议国事，以出号令；出则接遇宾客，应对诸侯。楚国之兴，在此一举。
+    </div>
+    <div class="post-images">
+      <div class="post-img single post-img-court">🏛️ 受命于郢都王庭</div>
+    </div>
+    <div class="post-footer">
+      <span class="post-location">📍 郢都 · 楚王宫</span>
+      <span>💬 3条回复</span>
+    </div>
+    <div class="reactions" onclick="toggleLike(this)">
+      <svg class="heart" viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span class="like-count">3.2万</span>
+      <span class="reaction-avatars"><span style="background:#f0a050;">怀</span><span style="background:#7ab8e0;">宋</span><span style="background:#88aabb;">民</span></span>
+    </div>
+    <div class="comments">
+      <div class="comment">
+        <span class="comment-name">楚怀王</span>：<span class="comment-text">爱卿博闻强志，明于治乱，国之栋梁！</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">宋玉</span>：<span class="comment-text">恭喜老师！楚国有望矣！🎉</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">楚国百姓</span>：<span class="comment-text">听说新来的左徒大人主张联齐抗秦，楚国的好日子要来了！</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 第2条：起草宪令 ========== -->
+  <div class="post" data-liked>
+    <div class="post-header">
+      <div class="post-avatar post-av-yuan"><svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg42b" cx="50%" cy="60%" r="60%"><stop offset="0%" stop-color="#3d2208"/><stop offset="100%" stop-color="#1a0e04"/></radialGradient></defs><rect width="42" height="42" fill="url(#bg42b)"/><path d="M11 42 Q13 31 21 28 Q29 31 31 42Z" fill="#1a4a2a"/><path d="M14 42 Q15 33 21 31 Q27 33 28 42Z" fill="#2a6a3a"/><rect x="18.5" y="25" width="5" height="5" rx="2" fill="#c8956a"/><ellipse cx="21" cy="19" rx="9" ry="10" fill="#c8956a"/><ellipse cx="12" cy="19" rx="2" ry="3" fill="#b8855a"/><ellipse cx="30" cy="19" rx="2" ry="3" fill="#b8855a"/><path d="M15 17.5 Q17.5 16.5 19.5 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M22.5 17.5 Q24.5 16.5 27 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="17.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><ellipse cx="24.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><circle cx="18" cy="17.5" r="0.4" fill="white"/><circle cx="25" cy="17.5" r="0.4" fill="white"/><path d="M14.5 15.5 Q17.5 14.5 20 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M22 15.5 Q24.5 14.5 27.5 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M19.5 24 Q21 25.5 22.5 24" stroke="#8b5040" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M17.5 25 Q16 27 16 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M24.5 25 Q26 27 26 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><rect x="13" y="7" width="16" height="12" rx="1.5" fill="#1a3a20"/><rect x="14.5" y="6" width="13" height="3" rx="1" fill="#0f2a18"/><rect x="11.5" y="11" width="19" height="2.5" rx="1" fill="#0f2a18"/><path d="M19 8 Q21 6 23 8 Q22.5 9.5 21 9.5 Q19.5 9.5 19 8Z" fill="#c8a030" opacity="0.8"/><rect x="20" y="4" width="2" height="3" rx="0.8" fill="#d4a030"/><ellipse cx="21" cy="11" rx="6.5" ry="5.5" fill="#2a1a08"/><path d="M13 12 Q10.5 16 11.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M29 12 Q31.5 16 30.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="post-user-info">
+        <div class="post-user-name">屈原</div>
+        <div class="post-time">公元前318年 · 春</div>
+      </div>
+    </div>
+    <div class="post-text">
+      变法之事，刻不容缓。<br>
+      今日向怀王呈上《宪令》草案，核心方案有三：<br>
+      🔸 废除世卿世禄，以功授爵<br>
+      🔸 明法度、举贤能，不拘一格<br>
+      🔸 富国强兵，外联齐以抗暴秦<br><br>
+      商鞅变法，秦以强。楚地方五千里，带甲百万，岂能甘居人后？
+    </div>
+    <div class="post-images">
+      <div class="post-img single post-img-scroll clickable" onclick="openModal('xianling')">📜 宪令草案</div>
+    </div>
+    <div class="post-footer">
+      <span class="post-location">📍 郢都 · 左徒府</span>
+      <span>💬 5条回复</span>
+    </div>
+    <div class="reactions" onclick="toggleLike(this)">
+      <svg class="heart" viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span class="like-count">1.8万</span>
+      <span class="reaction-avatars"><span style="background:#7ab8e0;">宋</span><span style="background:#88aabb;">民</span></span>
+    </div>
+    <div class="comments">
+      <div class="comment">
+        <span class="comment-name">宋玉</span>：<span class="comment-text">废除世卿世禄？此乃惊天动地之举！老师有此胆魄，学生佩服之至！</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">靳尚</span>：<span class="comment-text">呵呵，动贵族根基，屈左徒好大的气魄啊😏</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">楚国百姓</span>：<span class="comment-text">支持改革！天下苦秦久矣，楚国必须强大起来！</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">子兰</span>：<span class="comment-text">屈先生，你想效仿商鞅？别忘了商鞅最后是怎么死的……</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">渔父</span>：<span class="comment-text">屈大夫一心为国，老夫敬佩。但水至清则无鱼，多保重啊。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 第3条：遭谗被疏 ========== -->
+  <div class="post">
+    <div class="post-header">
+      <div class="post-avatar post-av-yuan"><svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg42c" cx="50%" cy="60%" r="60%"><stop offset="0%" stop-color="#3d2208"/><stop offset="100%" stop-color="#1a0e04"/></radialGradient></defs><rect width="42" height="42" fill="url(#bg42c)"/><path d="M11 42 Q13 31 21 28 Q29 31 31 42Z" fill="#1a4a2a"/><path d="M14 42 Q15 33 21 31 Q27 33 28 42Z" fill="#2a6a3a"/><rect x="18.5" y="25" width="5" height="5" rx="2" fill="#c8956a"/><ellipse cx="21" cy="19" rx="9" ry="10" fill="#c8956a"/><ellipse cx="12" cy="19" rx="2" ry="3" fill="#b8855a"/><ellipse cx="30" cy="19" rx="2" ry="3" fill="#b8855a"/><path d="M15 17.5 Q17.5 16.5 19.5 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M22.5 17.5 Q24.5 16.5 27 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="17.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><ellipse cx="24.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><circle cx="18" cy="17.5" r="0.4" fill="white"/><circle cx="25" cy="17.5" r="0.4" fill="white"/><path d="M14.5 15.5 Q17.5 14.5 20 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M22 15.5 Q24.5 14.5 27.5 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M19.5 24 Q21 25.5 22.5 24" stroke="#8b5040" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M17.5 25 Q16 27 16 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M24.5 25 Q26 27 26 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><rect x="13" y="7" width="16" height="12" rx="1.5" fill="#1a3a20"/><rect x="14.5" y="6" width="13" height="3" rx="1" fill="#0f2a18"/><rect x="11.5" y="11" width="19" height="2.5" rx="1" fill="#0f2a18"/><path d="M19 8 Q21 6 23 8 Q22.5 9.5 21 9.5 Q19.5 9.5 19 8Z" fill="#c8a030" opacity="0.8"/><rect x="20" y="4" width="2" height="3" rx="0.8" fill="#d4a030"/><ellipse cx="21" cy="11" rx="6.5" ry="5.5" fill="#2a1a08"/><path d="M13 12 Q10.5 16 11.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M29 12 Q31.5 16 30.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="post-user-info">
+        <div class="post-user-name">屈原</div>
+        <div class="post-time">公元前314年 · 冬</div>
+      </div>
+    </div>
+    <div class="post-text">
+      近日朝中风向有变。<br><br>
+      有人说我"挟功自傲"，有人说我"出卖楚国机密"。我不想辩驳——<br>
+      我所做的一切，为的是楚国，为的是百姓。<br><br>
+      只是今晨上朝，怀王的目光已经不再看我了。
+    </div>
+    <div class="post-footer">
+      <span class="post-location">📍 郢都</span>
+      <span>💬 4条回复</span>
+    </div>
+    <div class="reactions" onclick="toggleLike(this)">
+      <svg class="heart" viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span class="like-count">2.6万</span>
+      <span class="reaction-avatars"><span style="background:#7ab8e0;">宋</span><span style="background:#689f63;">渔</span></span>
+    </div>
+    <div class="comments">
+      <div class="comment">
+        <span class="comment-name">宋玉</span>：<span class="comment-text">老师之心，日月可鉴！那些谗言之人，不过是嫉妒你的才华和正直！</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">靳尚</span>：<span class="comment-text">屈大夫别多想，大家都是为楚国好嘛。<br><span class="comment-reply"><span class="comment-name">宋玉 回复 靳尚</span>：好一个"为楚国好"！你们在背后说了什么，自己心里清楚。</span></span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">子兰</span>：将此条朋友圈设为不可见。🙈</div>
+      <div class="comment">
+        <span class="comment-name">渔父</span>：<span class="comment-text">屈大夫，清者自清。但世道浑浊，有时候需要学会保护自己。</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 第4条：流放汉北，写离骚 ========== -->
+  <div class="post dark" data-liked>
+    <div class="post-header">
+      <div class="post-avatar post-av-yuan"><svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg42d" cx="50%" cy="60%" r="60%"><stop offset="0%" stop-color="#3d2208"/><stop offset="100%" stop-color="#1a0e04"/></radialGradient></defs><rect width="42" height="42" fill="url(#bg42d)"/><path d="M11 42 Q13 31 21 28 Q29 31 31 42Z" fill="#1a4a2a"/><path d="M14 42 Q15 33 21 31 Q27 33 28 42Z" fill="#2a6a3a"/><rect x="18.5" y="25" width="5" height="5" rx="2" fill="#c8956a"/><ellipse cx="21" cy="19" rx="9" ry="10" fill="#c8956a"/><ellipse cx="12" cy="19" rx="2" ry="3" fill="#b8855a"/><ellipse cx="30" cy="19" rx="2" ry="3" fill="#b8855a"/><path d="M15 17.5 Q17.5 16.5 19.5 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M22.5 17.5 Q24.5 16.5 27 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="17.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><ellipse cx="24.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><circle cx="18" cy="17.5" r="0.4" fill="white"/><circle cx="25" cy="17.5" r="0.4" fill="white"/><path d="M14.5 15.5 Q17.5 14.5 20 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M22 15.5 Q24.5 14.5 27.5 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M19.5 24 Q21 25.5 22.5 24" stroke="#8b5040" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M17.5 25 Q16 27 16 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M24.5 25 Q26 27 26 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><rect x="13" y="7" width="16" height="12" rx="1.5" fill="#1a3a20"/><rect x="14.5" y="6" width="13" height="3" rx="1" fill="#0f2a18"/><rect x="11.5" y="11" width="19" height="2.5" rx="1" fill="#0f2a18"/><path d="M19 8 Q21 6 23 8 Q22.5 9.5 21 9.5 Q19.5 9.5 19 8Z" fill="#c8a030" opacity="0.8"/><rect x="20" y="4" width="2" height="3" rx="0.8" fill="#d4a030"/><ellipse cx="21" cy="11" rx="6.5" ry="5.5" fill="#2a1a08"/><path d="M13 12 Q10.5 16 11.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M29 12 Q31.5 16 30.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="post-user-info">
+        <div class="post-user-name">屈原</div>
+        <div class="post-time">公元前313年 · 秋</div>
+      </div>
+    </div>
+    <div class="post-text">
+      被贬出郢都，流放汉北。<br>
+      收拾行囊的时候才发现，除了这几卷竹简和这支笔，我什么都没有留下。<br><br>
+      北风其凉，夜不能寐。索性提笔——<br><br>
+      <span class="verse">长太息以掩涕兮，哀民生之多艰。<br>亦余心之所善兮，虽九死其犹未悔。</span>
+      <br>
+      我要把这些写下来。关于楚国的山川，关于这片土地上流离失所的人民，关于一个注定回不去的梦。
+    </div>
+    <div class="post-images">
+      <div class="post-img single post-img-scroll clickable" onclick="openModal('lisao')">📜 离骚 开篇</div>
+    </div>
+    <div class="post-footer">
+      <span class="post-location" style="color: rgba(240,230,210,0.4);">📍 汉北</span>
+      <span style="color: rgba(240,230,210,0.5);">💬 4条回复</span>
+    </div>
+    <div class="reactions" onclick="toggleLike(this)">
+      <svg class="heart" viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span class="like-count">5.7万</span>
+      <span class="reaction-avatars"><span style="background:#7ab8e0;">宋</span><span style="background:#689f63;">渔</span><span style="background:#88aabb;">民</span></span>
+    </div>
+    <div class="comments">
+      <div class="comment">
+        <span class="comment-name">宋玉</span>：<span class="comment-text">读此篇，泪如雨下。老师之才，千古一遇！我即刻启程去汉北看望您。</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">渔父</span>：<span class="comment-text">屈大夫好文采！但北地苦寒，保重身体要紧啊。</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">靳尚</span>：<span class="comment-text">😂 左徒大人居然还有空写诗？看来流放的日子过得不错嘛。</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">楚国百姓</span>：<span class="comment-text">屈大夫您放心，我们在郢都还记着您！您的《宪令》我们私底下还在传阅。</span>
+        <span class="comment-reply"><span class="comment-name">子兰 回复 楚国百姓</span>：私传宪令？你想造反吗？！</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 第5条：怀王赴秦 ========== -->
+  <div class="post">
+    <div class="post-header">
+      <div class="post-avatar post-av-yuan"><svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg42e" cx="50%" cy="60%" r="60%"><stop offset="0%" stop-color="#3d2208"/><stop offset="100%" stop-color="#1a0e04"/></radialGradient></defs><rect width="42" height="42" fill="url(#bg42e)"/><path d="M11 42 Q13 31 21 28 Q29 31 31 42Z" fill="#1a4a2a"/><path d="M14 42 Q15 33 21 31 Q27 33 28 42Z" fill="#2a6a3a"/><rect x="18.5" y="25" width="5" height="5" rx="2" fill="#c8956a"/><ellipse cx="21" cy="19" rx="9" ry="10" fill="#c8956a"/><ellipse cx="12" cy="19" rx="2" ry="3" fill="#b8855a"/><ellipse cx="30" cy="19" rx="2" ry="3" fill="#b8855a"/><path d="M15 17.5 Q17.5 16.5 19.5 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M22.5 17.5 Q24.5 16.5 27 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="17.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><ellipse cx="24.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><circle cx="18" cy="17.5" r="0.4" fill="white"/><circle cx="25" cy="17.5" r="0.4" fill="white"/><path d="M14.5 15.5 Q17.5 14.5 20 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M22 15.5 Q24.5 14.5 27.5 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M19.5 24 Q21 25.5 22.5 24" stroke="#8b5040" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M17.5 25 Q16 27 16 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M24.5 25 Q26 27 26 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><rect x="13" y="7" width="16" height="12" rx="1.5" fill="#1a3a20"/><rect x="14.5" y="6" width="13" height="3" rx="1" fill="#0f2a18"/><rect x="11.5" y="11" width="19" height="2.5" rx="1" fill="#0f2a18"/><path d="M19 8 Q21 6 23 8 Q22.5 9.5 21 9.5 Q19.5 9.5 19 8Z" fill="#c8a030" opacity="0.8"/><rect x="20" y="4" width="2" height="3" rx="0.8" fill="#d4a030"/><ellipse cx="21" cy="11" rx="6.5" ry="5.5" fill="#2a1a08"/><path d="M13 12 Q10.5 16 11.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M29 12 Q31.5 16 30.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="post-user-info">
+        <div class="post-user-name">屈原</div>
+        <div class="post-time">公元前299年 · 夏</div>
+      </div>
+    </div>
+    <div class="post-text">
+      张仪以六百里之地说动怀王，秦国假意归还商於之地，实为诱饵。<br><br>
+      我苦谏三日，怀王不听。<br>
+      今日他已启程赴秦。<br><br>
+      大王——秦乃虎狼之国，不可信也！
+    </div>
+    <div class="post-footer">
+      <span class="post-location">📍 汉北</span>
+      <span>💬 3条回复</span>
+    </div>
+    <div class="reactions" onclick="toggleLike(this)">
+      <svg class="heart" viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span class="like-count">1.2万</span>
+      <span class="reaction-avatars"><span style="background:#7ab8e0;">宋</span><span style="background:#689f63;">渔</span></span>
+    </div>
+    <div class="comments">
+      <div class="comment">
+        <span class="comment-name">宋玉</span>：<span class="comment-text">张仪此人是出了名的反复无常！怀王怎么就不听老师的劝呢？</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">渔父</span>：<span class="comment-text">唉，利令智昏啊……</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">子兰</span>：<span class="comment-text">屈大夫您想多了，秦国这次很有诚意。况且，和秦国搞好关系对楚国也有好处不是吗？🤔</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 第6条：怀王客死 ========== -->
+  <div class="post dark">
+    <div class="post-header">
+      <div class="post-avatar post-av-yuan"><svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg42f" cx="50%" cy="60%" r="60%"><stop offset="0%" stop-color="#3d2208"/><stop offset="100%" stop-color="#1a0e04"/></radialGradient></defs><rect width="42" height="42" fill="url(#bg42f)"/><path d="M11 42 Q13 31 21 28 Q29 31 31 42Z" fill="#1a4a2a"/><path d="M14 42 Q15 33 21 31 Q27 33 28 42Z" fill="#2a6a3a"/><rect x="18.5" y="25" width="5" height="5" rx="2" fill="#c8956a"/><ellipse cx="21" cy="19" rx="9" ry="10" fill="#c8956a"/><ellipse cx="12" cy="19" rx="2" ry="3" fill="#b8855a"/><ellipse cx="30" cy="19" rx="2" ry="3" fill="#b8855a"/><path d="M15 17.5 Q17.5 16.5 19.5 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M22.5 17.5 Q24.5 16.5 27 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="17.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><ellipse cx="24.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><circle cx="18" cy="17.5" r="0.4" fill="white"/><circle cx="25" cy="17.5" r="0.4" fill="white"/><path d="M14.5 15.5 Q17.5 14.5 20 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M22 15.5 Q24.5 14.5 27.5 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M19.5 24 Q21 25.5 22.5 24" stroke="#8b5040" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M17.5 25 Q16 27 16 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M24.5 25 Q26 27 26 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><rect x="13" y="7" width="16" height="12" rx="1.5" fill="#1a3a20"/><rect x="14.5" y="6" width="13" height="3" rx="1" fill="#0f2a18"/><rect x="11.5" y="11" width="19" height="2.5" rx="1" fill="#0f2a18"/><path d="M19 8 Q21 6 23 8 Q22.5 9.5 21 9.5 Q19.5 9.5 19 8Z" fill="#c8a030" opacity="0.8"/><rect x="20" y="4" width="2" height="3" rx="0.8" fill="#d4a030"/><ellipse cx="21" cy="11" rx="6.5" ry="5.5" fill="#2a1a08"/><path d="M13 12 Q10.5 16 11.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M29 12 Q31.5 16 30.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="post-user-info">
+        <div class="post-user-name">屈原</div>
+        <div class="post-time">公元前296年 · 冬</div>
+      </div>
+    </div>
+    <div class="post-text">
+      怀王……再也没有回来。<br><br>
+      他被扣在秦国三年，客死他乡。<br>
+      我辅佐了他大半生，看着他从信任我到疏远我。如今阴阳两隔——<br><br>
+      大王，你为什么不听我的？
+    </div>
+    <div class="post-footer">
+      <span class="post-location" style="color: rgba(240,230,210,0.4);">📍 汉北</span>
+      <span style="color: rgba(240,230,210,0.5);">💬 3条回复</span>
+    </div>
+    <div class="reactions" onclick="toggleLike(this)">
+      <svg class="heart" viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span class="like-count">4.1万</span>
+      <span class="reaction-avatars"><span style="background:#7ab8e0;">宋</span><span style="background:#689f63;">渔</span><span style="background:#88aabb;">民</span></span>
+    </div>
+    <div class="comments">
+      <div class="comment">
+        <span class="comment-name">宋玉</span>：<span class="comment-text">……老师节哀。您对怀王的忠心，天下人都看在眼里。</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">楚国百姓</span>：<span class="comment-text">😭😭😭 屈大夫不哭，我们还在！</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">渔父</span>：<span class="comment-text">悲哉！楚国的命运从今天开始，恐怕要走向另一条路了。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 第7条：再遭流放，遇渔父 ========== -->
+  <div class="post">
+    <div class="post-header">
+      <div class="post-avatar post-av-yuan"><svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg42g" cx="50%" cy="60%" r="60%"><stop offset="0%" stop-color="#3d2208"/><stop offset="100%" stop-color="#1a0e04"/></radialGradient></defs><rect width="42" height="42" fill="url(#bg42g)"/><path d="M11 42 Q13 31 21 28 Q29 31 31 42Z" fill="#1a4a2a"/><path d="M14 42 Q15 33 21 31 Q27 33 28 42Z" fill="#2a6a3a"/><rect x="18.5" y="25" width="5" height="5" rx="2" fill="#c8956a"/><ellipse cx="21" cy="19" rx="9" ry="10" fill="#c8956a"/><ellipse cx="12" cy="19" rx="2" ry="3" fill="#b8855a"/><ellipse cx="30" cy="19" rx="2" ry="3" fill="#b8855a"/><path d="M15 17.5 Q17.5 16.5 19.5 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M22.5 17.5 Q24.5 16.5 27 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="17.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><ellipse cx="24.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><circle cx="18" cy="17.5" r="0.4" fill="white"/><circle cx="25" cy="17.5" r="0.4" fill="white"/><path d="M14.5 15.5 Q17.5 14.5 20 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M22 15.5 Q24.5 14.5 27.5 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M19.5 24 Q21 25.5 22.5 24" stroke="#8b5040" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M17.5 25 Q16 27 16 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M24.5 25 Q26 27 26 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><rect x="13" y="7" width="16" height="12" rx="1.5" fill="#1a3a20"/><rect x="14.5" y="6" width="13" height="3" rx="1" fill="#0f2a18"/><rect x="11.5" y="11" width="19" height="2.5" rx="1" fill="#0f2a18"/><path d="M19 8 Q21 6 23 8 Q22.5 9.5 21 9.5 Q19.5 9.5 19 8Z" fill="#c8a030" opacity="0.8"/><rect x="20" y="4" width="2" height="3" rx="0.8" fill="#d4a030"/><ellipse cx="21" cy="11" rx="6.5" ry="5.5" fill="#2a1a08"/><path d="M13 12 Q10.5 16 11.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M29 12 Q31.5 16 30.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="post-user-info">
+        <div class="post-user-name">屈原</div>
+        <div class="post-time">公元前286年 · 江南</div>
+      </div>
+    </div>
+    <div class="post-text">
+      顷襄王听信子兰之言，将我再次流放，这一次是江南。<br><br>
+      路途遇一渔父，他问我："举世皆浊，何不随其流而扬其波？"<br><br>
+      我告诉他——<br>
+      <span class="verse">举世皆浊我独清，众人皆醉我独醒。</span>
+      <br>
+      我宁愿葬身湘江鱼腹，也不愿让洁白之身沾染世俗的尘埃。<br><br>
+      这些年行吟泽畔，我写了《九歌》《天问》《九章》。我什么都不要，只要这片土地的百姓能记住：曾经有一个人，用尽了全部力气去爱他的国家。
+    </div>
+    <div class="post-footer">
+      <span class="post-location">📍 江南·沅湘之间</span>
+      <span>💬 3条回复</span>
+    </div>
+    <div class="reactions" onclick="toggleLike(this)">
+      <svg class="heart" viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span class="like-count">3.6万</span>
+      <span class="reaction-avatars"><span style="background:#7ab8e0;">宋</span><span style="background:#689f63;">渔</span><span style="background:#88aabb;">民</span></span>
+    </div>
+    <div class="comments">
+      <div class="comment">
+        <span class="comment-name">渔父</span>：<span class="comment-text">屈大夫，您的气节老夫钦佩。但万事看开些，留得青山在啊。</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">宋玉</span>：<span class="comment-text">老师的文字已经传遍天下了。《九歌》之美，后世必以为范！</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">子兰</span>：<span class="comment-text">屈先生，您非要这样刚直不阿，那谁也帮不了您。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 第8条：郢都陷落，最后的告别 ========== -->
+  <div class="post dark-final">
+    <div class="post-header">
+      <div class="post-avatar post-av-yuan"><svg viewBox="0 0 42 42" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg42h" cx="50%" cy="60%" r="60%"><stop offset="0%" stop-color="#3d2208"/><stop offset="100%" stop-color="#1a0e04"/></radialGradient></defs><rect width="42" height="42" fill="url(#bg42h)"/><path d="M11 42 Q13 31 21 28 Q29 31 31 42Z" fill="#1a4a2a"/><path d="M14 42 Q15 33 21 31 Q27 33 28 42Z" fill="#2a6a3a"/><rect x="18.5" y="25" width="5" height="5" rx="2" fill="#c8956a"/><ellipse cx="21" cy="19" rx="9" ry="10" fill="#c8956a"/><ellipse cx="12" cy="19" rx="2" ry="3" fill="#b8855a"/><ellipse cx="30" cy="19" rx="2" ry="3" fill="#b8855a"/><path d="M15 17.5 Q17.5 16.5 19.5 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M22.5 17.5 Q24.5 16.5 27 17.5" stroke="#2a1a08" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="17.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><ellipse cx="24.5" cy="18" rx="1.2" ry="1.2" fill="#1a0e04"/><circle cx="18" cy="17.5" r="0.4" fill="white"/><circle cx="25" cy="17.5" r="0.4" fill="white"/><path d="M14.5 15.5 Q17.5 14.5 20 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M22 15.5 Q24.5 14.5 27.5 15.5" stroke="#3a2010" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M19.5 24 Q21 25.5 22.5 24" stroke="#8b5040" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M17.5 25 Q16 27 16 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M24.5 25 Q26 27 26 29" stroke="#3a2010" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/><rect x="13" y="7" width="16" height="12" rx="1.5" fill="#1a3a20"/><rect x="14.5" y="6" width="13" height="3" rx="1" fill="#0f2a18"/><rect x="11.5" y="11" width="19" height="2.5" rx="1" fill="#0f2a18"/><path d="M19 8 Q21 6 23 8 Q22.5 9.5 21 9.5 Q19.5 9.5 19 8Z" fill="#c8a030" opacity="0.8"/><rect x="20" y="4" width="2" height="3" rx="0.8" fill="#d4a030"/><ellipse cx="21" cy="11" rx="6.5" ry="5.5" fill="#2a1a08"/><path d="M13 12 Q10.5 16 11.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M29 12 Q31.5 16 30.5 20" stroke="#8b6030" stroke-width="1" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="post-user-info">
+        <div class="post-user-name">屈原</div>
+        <div class="post-time">公元前278年 · 五月初五</div>
+      </div>
+    </div>
+    <div class="post-text">
+      白起攻破了郢都。<br><br>
+      秦军烧了先王的宗庙，毁了我们的祖坟。<br>
+      这二十年的流放中，我还抱着有朝一日能够回去的希望。<br>
+      如今——那个"回去"的地方，已经不存在了。<br><br>
+      我站在汨罗江边，江水很清。<br>
+      我想起很多年前，怀王曾经问我：屈平，你想要什么？<br>
+      我说：我想要楚国好。<br><br>
+      可是楚国不好。她从来没有好过。<br><br>
+      我不后悔。<br>
+      我做的每件事、写的每句话，都对得起这片土地。<br>
+      只是——<br><br>
+      <span class="verse">知死不可让，愿勿爱兮。<br>明告君子，吾将以为类兮。</span>
+      <br>
+      再见了，楚国。<br>
+      我把我的魂留在这条江里，<br>
+      你们以后路过的时候，记得喊一声屈原。
+    </div>
+    <div class="post-images">
+      <div class="post-img single post-img-river" style="height: 160px;">
+        <span style="position:relative;z-index:1;font-size:14px;color:rgba(255,255,255,0.7);">🌊 汨罗江畔 · 公元前278年</span>
+      </div>
+    </div>
+    <div class="post-footer">
+      <span class="post-location" style="color: rgba(220,200,160,0.4);">📍 汨罗江</span>
+      <span style="color: rgba(220,200,160,0.5);">💬 5条回复</span>
+    </div>
+    <div class="reactions">
+      <svg class="heart" viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span class="like-count">无数</span>
+      <span class="reaction-avatars"><span style="background:#7ab8e0;">宋</span><span style="background:#689f63;">渔</span><span style="background:#88aabb;">民</span></span>
+    </div>
+    <div class="comments">
+      <div class="comment">
+        <span class="comment-name">宋玉</span>：<span class="comment-text">老师！！！不——😭😭😭 不要做傻事啊！！</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">渔父</span>：<span class="comment-text">屈大夫！回来！江水太冷了！！</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">楚国遗民</span>：<span class="comment-text">😭 国已破，人已亡，我们这些楚人还有什么活下去的意义……</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">楚国百姓</span>：<span class="comment-text">我们沿江寻找屈大夫的遗体……我们要把粽子丢进江里，让鱼虾不要伤害您的身体！</span>
+      </div>
+      <div class="comment">
+        <span class="comment-name">后世书生</span>：<span class="comment-text">悲夫！屈子之志，可与日月争光。此身虽没，此心不朽。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== Memorial Section ========== -->
+  <div class="memorial-section">
+    <div class="memorial-icon">🎋</div>
+    <div class="memorial-title">两千三百年后的今天</div>
+    <div class="memorial-subtitle">—— 端午节 · 纪念屈原 ——</div>
+    <div class="memorial-story">
+      公元前278年五月初五，屈原怀抱大石，投汨罗江殉国。<br><br>
+      百姓闻讯，纷纷划船赶来打捞，并将米团投入江中，希望鱼虾不要伤害屈原的身体。此后，每年五月初五，人们便以<b>包粽子</b>、<b>赛龙舟</b>等方式来纪念这位伟大的诗人。<br><br>
+      他用生命完成了一首诗。两千三百年过去了，江水依旧奔流，而他的魂魄，早已融入了每一个中国人的血脉之中。
+    </div>
+    <div class="memorial-divider"></div>
+    <div class="memorial-traditions">
+      <div class="tradition-item">
+        <span class="t-icon">🫘</span>
+        <span>包粽子</span>
+      </div>
+      <div class="tradition-item">
+        <span class="t-icon">🚣</span>
+        <span>赛龙舟</span>
+      </div>
+      <div class="tradition-item">
+        <span class="t-icon">📜</span>
+        <span>读离骚</span>
+      </div>
+    </div>
+    <div class="memorial-divider"></div>
+    <div style="font-family:'STKaiti','KaiTi','楷体',serif; font-size: 16px; color: #5c3a1a; letter-spacing: 2px; margin-top: 8px;">
+      屈原（约前340—约前278）<br>
+      战国时期楚国诗人、政治家<br>
+      享年约六十二岁
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <div class="nav-item"><span class="n-icon">💬</span>消息</div>
+    <div class="nav-item"><span class="n-icon">👥</span>通讯录</div>
+    <div class="nav-item active"><span class="n-icon">🔘</span>发现</div>
+    <div class="nav-item"><span class="n-icon">👤</span>我</div>
+  </div>
+
+  <!-- Footer -->
+  <div class="page-footer">
+    📱 端午节主题活动 · 以社交媒体形式重述屈原故事
+  </div>
+
+</div>
+
+<!-- ========== Modal: 宪令草案 ========== -->
+<div class="scroll-modal" id="modal-xianling" onclick="closeModalOutside(event, 'xianling')">
+  <div class="scroll-container">
+    <div class="scroll-close" onclick="closeModal('xianling')">✕</div>
+    <div class="scroll-roller"></div>
+    <div class="scroll-body">
+      <div class="scroll-title">宪　令　草　案</div>
+      <div class="scroll-subtitle">左徒屈平 · 献于楚怀王 · 公元前318年</div>
+      <div class="scroll-divider"></div>
+
+      <div class="xianling-section">
+        <div class="xianling-heading">📌 第一章　论用人之道</div>
+        <div class="xianling-text">
+          <span class="item">一、废旧制世卿世禄，凡王室近亲无功者，不得世袭爵位，不得执掌军政要职。</span>
+          <span class="item">二、选拔官吏，以才德为先，不论出身贵贱，贤者举之，能者用之。</span>
+          <span class="item">三、立考功之法，每三年对百官进行考核，赏优罚劣，以激励廉洁奉公之风。</span>
+        </div>
+      </div>
+
+      <div class="xianling-section">
+        <div class="xianling-heading">📌 第二章　明法度之要</div>
+        <div class="xianling-text">
+          <span class="item">一、修订律令，颁布全国，使万民皆知法可依，有章可循。</span>
+          <span class="item">二、严惩贿赂之风，凡官员受贿者，夺官削爵，轻则流放，重则处极刑。</span>
+          <span class="item">三、广开言路，允许士民上书直谏，凡言之有据者，皆由左徒府审阅转呈大王。</span>
+        </div>
+      </div>
+
+      <div class="xianling-section">
+        <div class="xianling-heading">📌 第三章　富国强兵之策</div>
+        <div class="xianling-text">
+          <span class="item">一、劝课农桑，减轻赋税，以三年为期，使楚地粮仓充实，百姓安居。</span>
+          <span class="item">二、整顿军备，选精壮之士，习战阵，明纪律，以楚之百万甲兵，立不败之势。</span>
+          <span class="item">三、外交方略：联齐抗秦为当务之急。秦虎狼之国，六国唯有合纵，方能自保。</span>
+        </div>
+      </div>
+
+      <div class="xianling-note">
+        臣平，楚之同姓，受命辅佐大王，深知楚国危如累卵，秦虎视眈眈。此《宪令》草案字字出于肺腑，非为邀功，实为楚国千秋计。若大王采纳，楚国必可振兴；若因佞臣阻挠而搁置，臣纵肝脑涂地，亦心甘情愿。<br><br>
+        ——左徒 屈平 谨上
+      </div>
+
+      <div class="scroll-divider"></div>
+      <div class="scroll-seal"><span>楚左徒府印</span></div>
+    </div>
+    <div class="scroll-roller"></div>
+  </div>
+</div>
+
+<!-- ========== Modal: 离骚开篇 ========== -->
+<div class="scroll-modal" id="modal-lisao" onclick="closeModalOutside(event, 'lisao')">
+  <div class="scroll-container">
+    <div class="scroll-close" onclick="closeModal('lisao')">✕</div>
+    <div class="scroll-roller"></div>
+    <div class="scroll-body">
+      <div class="scroll-title">离　　骚</div>
+      <div class="scroll-subtitle">楚辞 · 屈原 · 公元前313年 流放汉北时作</div>
+      <div class="scroll-divider"></div>
+
+      <div class="lisao-verse">
+        <span class="couplet">帝高阳之苗裔兮，朕皇考曰伯庸。</span>
+        <span class="couplet">摄提贞于孟陬兮，惟庚寅吾以降。</span>
+        <span class="couplet-break"></span>
+        <span class="couplet">皇览揆余初度兮，肇锡余以嘉名：</span>
+        <span class="couplet">名余曰正则兮，字余曰灵均。</span>
+        <span class="couplet-break"></span>
+        <span class="couplet">纷吾既有此内美兮，又重之以修能。</span>
+        <span class="couplet">扈江离与辟芷兮，纫秋兰以为佩。</span>
+        <span class="couplet-break"></span>
+        <span class="couplet">汩余若将不及兮，恐年岁之不吾与。</span>
+        <span class="couplet">朝搴阰之木兰兮，夕揽洲之宿莽。</span>
+        <span class="couplet-break"></span>
+        <span class="couplet">日月忽其不淹兮，春与秋其代序。</span>
+        <span class="couplet">惟草木之零落兮，恐美人之迟暮。</span>
+        <span class="couplet-break"></span>
+        <span class="couplet">不抚壮而弃秽兮，何不改此度？</span>
+        <span class="couplet">乘骐骥以驰骋兮，来吾道夫先路！</span>
+        <span class="couplet-break"></span>
+        <span class="couplet" style="color:#8b3a1a; font-weight:700;">长太息以掩涕兮，哀民生之多艰。</span>
+        <span class="couplet" style="color:#8b3a1a; font-weight:700;">余虽好修姱以鞿羁兮，謇朝谇而夕替。</span>
+        <span class="couplet-break"></span>
+        <span class="couplet">既替余以蕙纕兮，又申之以揽茝。</span>
+        <span class="couplet">亦余心之所善兮，虽九死其犹未悔。</span>
+      </div>
+
+      <div class="scroll-divider"></div>
+
+      <div class="lisao-annotation">
+        <p>【注释】</p>
+        <p>「长太息以掩涕兮，哀民生之多艰」——我长叹一声掩面哭泣，悲叹人民生活如此艰难。此为《离骚》最广为人知的名句之一，道出屈原忧国忧民之心。</p>
+        <p>「亦余心之所善兮，虽九死其犹未悔」——只要是我心中认为美好的，即使死上九回我也毫不后悔。此句是屈原一生精神的最高写照——对理想与正道的无悔坚守。</p>
+        <p>「惟草木之零落兮，恐美人之迟暮」——看草木凋零，恐怕美人（君王）也会日渐衰老。"美人"在《楚辞》中常代指理想君主，此处寄托了屈原对楚怀王的殷切期望。</p>
+      </div>
+
+      <div class="scroll-divider"></div>
+      <div class="scroll-seal"><span>屈平亲笔</span></div>
+    </div>
+    <div class="scroll-roller"></div>
+  </div>
+</div>
+
+<script>
+// Like toggle functionality
+function toggleLike(el) {
+  const post = el.closest('.post');
+  const countEl = el.querySelector('.like-count');
+  const currentCount = countEl.textContent;
+
+  if (currentCount === '无数') return;
+
+  if (post.hasAttribute('data-liked')) {
+    post.removeAttribute('data-liked');
+    el.classList.remove('liked');
+    const num = parseFloat(currentCount.replace('万', ''));
+    countEl.textContent = (num - 0.1).toFixed(1) + '万';
+  } else {
+    post.setAttribute('data-liked', '');
+    el.classList.add('liked');
+    const num = parseFloat(currentCount.replace('万', ''));
+    countEl.textContent = (num + 0.1).toFixed(1) + '万';
+  }
+}
+
+// Modal functionality
+function openModal(name) {
+  const modal = document.getElementById('modal-' + name);
+  if (!modal) return;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(name) {
+  const modal = document.getElementById('modal-' + name);
+  if (!modal) return;
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(event, name) {
+  // Only close if clicking directly on the overlay (not on the scroll container)
+  if (event.target === event.currentTarget) {
+    closeModal(name);
+  }
+}
+
+// ESC key to close any open modal
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.scroll-modal.open').forEach(function(modal) {
+      modal.classList.remove('open');
+    });
+    document.body.style.overflow = '';
+  }
+});
+</script>
+
+</body>
+</html>

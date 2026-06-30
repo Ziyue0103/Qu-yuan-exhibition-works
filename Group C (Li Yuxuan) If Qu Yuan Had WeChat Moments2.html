@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>展区详细布局说明 — 如果屈原有朋友圈 | 包四中高一11班</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", serif;
+    background: linear-gradient(180deg, #f8f6f0 0%, #ede9e0 100%);
+    color: #333;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ===== 顶部横幅 ===== */
+  .page-banner {
+    background: linear-gradient(135deg, #0f2027 0%, #1A563B 50%, #2c5364 100%);
+    color: #fff;
+    padding: 50px 30px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(26,86,59,0.2) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(192,0,0,0.1) 0%, transparent 35%);
+  }
+
+  .banner-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .banner-title {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+  }
+
+  .banner-subtitle {
+    font-size: 15px;
+    opacity: 0.7;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+  }
+
+  .banner-badge {
+    display: inline-block;
+    padding: 8px 24px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 10px 24px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 30px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 2px;
+    transition: background 0.2s;
+  }
+
+  .back-link:hover {
+    background: rgba(255,255,255,0.2);
+  }
+
+  .back-link svg {
+    width: 16px; height: 16px; fill: #fff;
+  }
+
+  /* ===== 主内容 ===== */
+  .page-main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+  }
+
+  .section-intro {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    border-left: 5px solid #1A563B;
+  }
+
+  .section-intro p {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.9;
+  }
+
+  .section-intro strong {
+    color: #1A563B;
+  }
+
+  /* ===== 总览表格 ===== */
+  .table-block {
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px 32px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  }
+
+  .block-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1A563B;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+  }
+
+  .block-subtitle {
+    font-size: 13px;
+    color: #999;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+  }
+
+  .layout-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+  }
+
+  .layout-table th {
+    background: linear-gradient(135deg, #1A563B, #2d8a57);
+    color: #fff;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 13px;
+  }
+
+  .layout-table th:first-child { border-radius: 10px 0 0 0; }
+  .layout-table th:last-child { border-radius: 0 10px 0 0; }
+
+  .layout-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+    line-height: 1.7;
+  }
+
+  .layout-table tr:nth-child(even) td { background: #fafaf5; }
+  .layout-table tr:hover td { background: #f0f7f2; }
+
+  .zone-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+  .zone-tag.A { background: #1A563B; }
+  .zone-tag.B { background: #2d8a57; }
+  .zone-tag.C { background: #c0392b; }
+  .zone-tag.D { background: #222; }
+  .zone-tag.E { background: #8b7355; }
+  .zone-tag.F { background: #2d5a7b; }
+
+  /* ===== 详情卡片 ===== */
+  .detail-card {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .detail-card:hover {
+    border-color: #1A563B;
+    box-shadow: 0 6px 24px rgba(26,86,59,0.08);
+  }
+
+  .detail-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .detail-card-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #333;
+  }
+
+  .detail-card-desc {
+    font-size: 14.5px;
+    color: #666;
+    line-height: 1.85;
+  }
+
+  .detail-card-specs {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .spec-tag {
+    padding: 5px 12px;
+    background: #f5f5f5;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #555;
+  }
+
+  /* ===== 底部 ===== */
+  .page-footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #999;
+    font-size: 13px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+  }
+
+  .page-footer-note {
+    margin-top: 16px;
+    padding: 16px 24px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 10px;
+    display: inline-block;
+    color: #aaa;
+    font-size: 12px;
+  }
+
+  @media (max-width: 768px) {
+    .page-main { padding: 30px 16px 50px; }
+    .table-block, .section-intro { padding: 22px 18px; }
+    .layout-table { font-size: 13px; }
+    .layout-table th, .layout-table td { padding: 10px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶部横幅 -->
+<header class="page-banner">
+  <div class="banner-content">
+    <h1 class="banner-title">📐 展区详细布局说明</h1>
+    <p class="banner-subtitle">如果屈原有朋友圈 —— 屈原与渔父的跨时空对话</p>
+    <span class="banner-badge">包四中高一 11 班 · 走廊墙面 6 米宽 · 2026 年 6 月</span>
+    <br>
+    <a class="back-link" href="如果屈原有朋友圈_策展作品.html#overview">
+      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      返回策展作品
+    </a>
+  </div>
+</header>
+
+<!-- 主内容 -->
+<main class="page-main">
+
+  <!-- 简介 -->
+  <div class="section-intro">
+    <p>
+      本页面为<strong>「走廊墙面规划」</strong>的详细拓展说明，包含六个展区（A~F 区）的完整规格表、每块展板的设计描述、配色方案、尺寸建议与制作工艺。观众动线从左至右依次经历：<strong>好奇 → 轻松 → 紧张 → 震撼 → 沉思 → 参与</strong>。
+    </p>
+  </div>
+
+  <!-- 总览表格 -->
+  <div class="table-block">
+    <div class="block-title">总览表</div>
+    <div class="block-subtitle">六区一览 · 名称 / 内容 / 位置 / 尺寸</div>
+
+    <table class="layout-table">
+      <thead>
+        <tr>
+          <th style="width:60px;">区</th>
+          <th>展板名称</th>
+          <th style="width:130px;">核心内容</th>
+          <th style="width:110px;">墙面位置</th>
+          <th style="width:90px;">尺寸建议</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="zone-tag A">A 区</span></td>
+          <td><strong>屈原朋友圈主页</strong></td>
+          <td>屈原完成《离骚》后发帖，渔父首次出现</td>
+          <td>左侧起第 1 块</td>
+          <td>宽 0.9m</td>
+        </tr>
+        <tr>
+          <td><span class="zone-tag B">B 区</span></td>
+          <td><strong>渔父现身评论区</strong></td>
+          <td>渔父留言「子非三闾大夫与？」引发辩论</td>
+          <td>第 2 块</td>
+          <td>宽 0.9m</td>
+        </tr>
+        <tr>
+          <td><span class="zone-tag C">C 区</span></td>
+          <td><strong>评论区激辩全过程</strong></td>
+          <td>「举世皆浊」vs「与世推移」6 轮交锋</td>
+          <td>第 3 块（核心区）</td>
+          <td>宽 1.5m</td>
+        </tr>
+        <tr>
+          <td><span class="zone-tag D">D 区</span></td>
+          <td><strong>屈原的最后回复</strong></td>
+          <td>「宁赴湘流，葬于江鱼之腹中」</td>
+          <td>第 4 块</td>
+          <td>宽 0.9m</td>
+        </tr>
+        <tr>
+          <td><span class="zone-tag E">E 区</span></td>
+          <td><strong>后世文人观点</strong></td>
+          <td>苏轼、陆游、辛弃疾等 7 位后人留言</td>
+          <td>第 5 块</td>
+          <td>宽 0.9m</td>
+        </tr>
+        <tr>
+          <td><span class="zone-tag F">F 区</span></td>
+          <td><strong>观众互动便利贴墙</strong></td>
+          <td>「如果你是屈原的朋友，你会怎么评论？」</td>
+          <td>右侧第 6 块</td>
+          <td>宽 1.0m</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 分区详情 -->
+  <div class="table-block">
+    <div class="block-title">分区详情</div>
+    <div class="block-subtitle">每块展板的设计描述 · 配色 · 尺寸 · 工艺</div>
+
+    <!-- A 区 -->
+    <div class="detail-card">
+      <div class="detail-card-header">
+        <span class="zone-tag A">A 区</span>
+        <span class="detail-card-title">屈原朋友圈主页</span>
+      </div>
+      <div class="detail-card-desc">
+        仿微信朋友圈界面，屈原头像 + 绿色对话框。文案：「被放逐了……写了点东西，你们看看吧。」配《离骚》金句艺术字：「路漫漫其修远兮，吾将上下而求索」。展板左上角标注「屈原」昵称，右上角显示「3 小时前」时间戳，营造真实朋友圈的视觉错觉。
+      </div>
+      <div class="detail-card-specs">
+        <span class="spec-tag">🎨 主色：屈原绿 #1A563B</span>
+        <span class="spec-tag">📐 尺寸：90cm × 120cm</span>
+        <span class="spec-tag">🖨️ 工艺：高清喷绘 + 哑光膜</span>
+        <span class="spec-tag">🧩 情绪：好奇</span>
+      </div>
+    </div>
+
+    <!-- B 区 -->
+    <div class="detail-card">
+      <div class="detail-card-header">
+        <span class="zone-tag B">B 区</span>
+        <span class="detail-card-title">渔父现身评论区</span>
+      </div>
+      <div class="detail-card-desc">
+        渔父头像（简笔画渔民形象）+ 蓝色对话框。文案转译自《渔父》篇：「你不是三闾大夫吗？怎么落到这般境地？」附原文标注：「子非三闾大夫与？何故至于斯？」评论区标题处显示「💬 评论 (1)」，暗示更多对话即将展开。底部附渔父身份备注：「渔父，可能是真实人物，也可能是屈原笔下的象征形象——你觉得呢？」
+      </div>
+      <div class="detail-card-specs">
+        <span class="spec-tag">🎨 主色：渔父蓝 #4a8ab5</span>
+        <span class="spec-tag">📐 尺寸：90cm × 120cm</span>
+        <span class="spec-tag">🖨️ 工艺：高清喷绘 + 哑光膜</span>
+        <span class="spec-tag">🧩 情绪：轻松</span>
+      </div>
+    </div>
+
+    <!-- C 区 -->
+    <div class="detail-card">
+      <div class="detail-card-header">
+        <span class="zone-tag C">C 区</span>
+        <span class="detail-card-title">评论区激辩全过程</span>
+      </div>
+      <div class="detail-card-desc">
+        红底背景 + 米白对话区，完整呈现 6 轮辩论。屈原绿色气泡与渔父蓝色气泡交替出现，每轮对话附「💡 这句话什么意思」白话释义（淡灰色小字）。底部设「🎯 考点链接」标签，标注《渔父》篇高频考点：屈原与渔父的人生态度差异。这是整个展览的核心高潮区，也是观众停留时间最长的区域。
+      </div>
+      <div class="detail-card-specs">
+        <span class="spec-tag">🎨 主色：朱红 #c0392b</span>
+        <span class="spec-tag">📐 尺寸：150cm × 120cm（加宽）</span>
+        <span class="spec-tag">🖨️ 工艺：高清喷绘 + 局部 UV 凸印</span>
+        <span class="spec-tag">🧩 情绪：紧张</span>
+      </div>
+    </div>
+
+    <!-- D 区 -->
+    <div class="detail-card">
+      <div class="detail-card-header">
+        <span class="zone-tag D">D 区</span>
+        <span class="detail-card-title">屈原的最后回复</span>
+      </div>
+      <div class="detail-card-desc">
+        纯黑底色 + 朱红大字「宁赴湘流，葬于江鱼之腹中」，占满整块展板的视觉中心。配以屈原剪影和水面波纹效果，右侧附小字说明：「这是屈原的最后一条回复，再无争辩。」视觉语言极简，与前区的「热闹」形成强烈反差，突出肃穆感与震撼感。这是整个展览情绪最沉重的转折点。
+      </div>
+      <div class="detail-card-specs">
+        <span class="spec-tag">🎨 主色：玄黑 + 朱红</span>
+        <span class="spec-tag">📐 尺寸：90cm × 140cm（加高）</span>
+        <span class="spec-tag">🖨️ 工艺：黑色哑光喷绘 + 朱红专色</span>
+        <span class="spec-tag">🧩 情绪：震撼</span>
+      </div>
+    </div>
+
+    <!-- E 区 -->
+    <div class="detail-card">
+      <div class="detail-card-header">
+        <span class="zone-tag E">E 区</span>
+        <span class="detail-card-title">后世文人观点</span>
+      </div>
+      <div class="detail-card-desc">
+        宣纸质感背景，配竹纹、荷花装饰。收录苏轼、林逋、梁鼎芬、杜甫、陆游、辛弃疾、杨万里共 7 位文人的「回评」，以古风卡片形式呈现，每张卡片附文人头像、名号标签和诗文名句。营造「历代题跋」的质感，让观众感受到屈原精神的跨时代回响。
+      </div>
+      <div class="detail-card-specs">
+        <span class="spec-tag">🎨 主色：宣纸米白 + 墨色</span>
+        <span class="spec-tag">📐 尺寸：90cm × 120cm</span>
+        <span class="spec-tag">🖨️ 工艺：仿宣纸纹理喷绘</span>
+        <span class="spec-tag">🧩 情绪：沉思</span>
+      </div>
+    </div>
+
+    <!-- F 区 -->
+    <div class="detail-card">
+      <div class="detail-card-header">
+        <span class="zone-tag F">F 区</span>
+        <span class="detail-card-title">观众互动便利贴墙</span>
+      </div>
+      <div class="detail-card-desc">
+        软木板底板 + 木框，配彩色便利贴和彩笔。互动提问：「如果你是屈原的朋友，你会怎么评论？」已有示例留言 12 条（蓝/粉/黄/绿/橙五色便利贴），内容涵盖「坚守本心太难了」「我会劝屈原归隐山林」「大丈夫当如是」等真实学生心声，供观众参考后自行留言参与。
+      </div>
+      <div class="detail-card-specs">
+        <span class="spec-tag">🎨 主色：软木原色 + 彩色</span>
+        <span class="spec-tag">📐 尺寸：100cm × 120cm</span>
+        <span class="spec-tag">🛠️ 实物：软木板 + 便利贴 + 彩笔</span>
+        <span class="spec-tag">🧩 情绪：参与</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 配色方案汇总 -->
+  <div class="table-block">
+    <div class="block-title">配色方案汇总</div>
+    <div class="block-subtitle">楚文化「楚绿 + 朱红 + 玄黑」主色系</div>
+
+    <table class="layout-table">
+      <thead>
+        <tr>
+          <th style="width:80px;">色块</th>
+          <th>名称</th>
+          <th style="width:120px;">色值</th>
+          <th>用途</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div style="width:40px;height:24px;border-radius:4px;background:#1A563B;"></div></td>
+          <td><strong>屈原绿</strong></td>
+          <td>#1A563B</td>
+          <td>屈原气泡、A/B 区主色调</td>
+        </tr>
+        <tr>
+          <td><div style="width:40px;height:24px;border-radius:4px;background:#4a8ab5;"></div></td>
+          <td><strong>渔父蓝</strong></td>
+          <td>#4a8ab5</td>
+          <td>渔父气泡</td>
+        </tr>
+        <tr>
+          <td><div style="width:40px;height:24px;border-radius:4px;background:#C00000;"></div></td>
+          <td><strong>朱红</strong></td>
+          <td>#C00000</td>
+          <td>金句点缀、D 区主字色</td>
+        </tr>
+        <tr>
+          <td><div style="width:40px;height:24px;border-radius:4px;background:#0a0a0a;"></div></td>
+          <td><strong>玄黑</strong></td>
+          <td>#0a0a0a</td>
+          <td>D 区底色、肃穆感</td>
+        </tr>
+        <tr>
+          <td><div style="width:40px;height:24px;border-radius:4px;background:#f0e6d2;border:1px solid #ddd;"></div></td>
+          <td><strong>宣纸米白</strong></td>
+          <td>#f0e6d2</td>
+          <td>E 区背景、古风质感</td>
+        </tr>
+        <tr>
+          <td><div style="width:40px;height:24px;border-radius:4px;background:#F5F5F5;border:1px solid #ddd;"></div></td>
+          <td><strong>浅灰</strong></td>
+          <td>#F5F5F5</td>
+          <td>B 区背景</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 情绪曲线 -->
+  <div class="table-block">
+    <div class="block-title">观众情绪曲线</div>
+    <div class="block-subtitle">展览不只是信息的排列，更是情绪的设计</div>
+
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;height:200px;padding:20px 10px 0;gap:8px;">
+      <div style="flex:1;text-align:center;">
+        <div style="height:60px;background:linear-gradient(180deg,#2d8a57,#1A563B);border-radius:8px 8px 0 0;margin-bottom:8px;"></div>
+        <div style="font-size:13px;font-weight:700;color:#1A563B;">好奇</div>
+        <div style="font-size:11px;color:#999;margin-top:2px;">A 区</div>
+      </div>
+      <div style="flex:1;text-align:center;">
+        <div style="height:80px;background:linear-gradient(180deg,#3a9d6a,#2d8a57);border-radius:8px 8px 0 0;margin-bottom:8px;"></div>
+        <div style="font-size:13px;font-weight:700;color:#2d8a57;">轻松</div>
+        <div style="font-size:11px;color:#999;margin-top:2px;">B 区</div>
+      </div>
+      <div style="flex:1;text-align:center;">
+        <div style="height:120px;background:linear-gradient(180deg,#d44a3a,#c0392b);border-radius:8px 8px 0 0;margin-bottom:8px;"></div>
+        <div style="font-size:13px;font-weight:700;color:#c0392b;">紧张</div>
+        <div style="font-size:11px;color:#999;margin-top:2px;">C 区</div>
+      </div>
+      <div style="flex:1;text-align:center;">
+        <div style="height:180px;background:linear-gradient(180deg,#333,#0a0a0a);border-radius:8px 8px 0 0;margin-bottom:8px;"></div>
+        <div style="font-size:13px;font-weight:700;color:#222;">震撼</div>
+        <div style="font-size:11px;color:#999;margin-top:2px;">D 区</div>
+      </div>
+      <div style="flex:1;text-align:center;">
+        <div style="height:100px;background:linear-gradient(180deg,#d4c4a0,#8b7355);border-radius:8px 8px 0 0;margin-bottom:8px;"></div>
+        <div style="font-size:13px;font-weight:700;color:#8b7355;">沉思</div>
+        <div style="font-size:11px;color:#999;margin-top:2px;">E 区</div>
+      </div>
+      <div style="flex:1;text-align:center;">
+        <div style="height:140px;background:linear-gradient(180deg,#5a9ecf,#2d5a7b);border-radius:8px 8px 0 0;margin-bottom:8px;"></div>
+        <div style="font-size:13px;font-weight:700;color:#2d5a7b;">参与</div>
+        <div style="font-size:11px;color:#999;margin-top:2px;">F 区</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:20px;font-size:14px;color:#666;letter-spacing:2px;line-height:1.8;">
+      好奇 → 轻松 → 紧张 → 震撼 → 沉思 → 参与<br>
+      <span style="font-size:12px;color:#999;">写记叙文也可以用这个方法：先设计读者的情绪曲线，再安排情节。</span>
+    </div>
+  </div>
+
+</main>
+
+<!-- 底部 -->
+<footer class="page-footer">
+  <p>如果屈原有朋友圈 —— 屈原与渔父的跨时空对话</p>
+  <p>文化步道策展方案 | 包四中高一 11 班 | 2026 年 6 月</p>
+  <div class="page-footer-note">
+    ※ 以上尺寸为建议值，实际布展时可根据走廊墙面尺寸等比例缩放<br>
+    ※ 基于《楚辞·渔父》原文转译 · 所有引用均标注出处
+  </div>
+</footer>
+
+</body>
+</html>
